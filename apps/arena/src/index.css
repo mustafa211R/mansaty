@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --oxford-blue: #0b1f3a;
+  --oxford-blue-deep: #071528;
+  --oxford-blue-mid: #132f55;
+  --oxford-gold: #c9a227;
+  --oxford-gold-dark: #a88212;
+  --oxford-cream: #f6f3ec;
+  --sf-text-primary: #1d1d1f;
+  --sf-text-secondary: #636369;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--oxford-cream);
+  color: var(--sf-text-primary);
+  font-family: 'Noto Kufi Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-mono-num {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.gold-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--oxford-gold), transparent);
+}
+
+/* Anti-capture & anti-print protections during active quiz */
+.quiz-protected {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+
+@media print {
+  body.quiz-active-print-block {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

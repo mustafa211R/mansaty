@@ -1,0 +1,6 @@
+{
+  "name": "office_lab | مختبر الحاسوب الافتراضي",
+  "description": "بيئة محاكاة تعليمية متكاملة لبرامج الأوفيس (Word و Excel و PowerPoint) باللغة العربية مع متابعة التقدم، الاختبارات العملية التلقائية، وقائمة الاختصارات والنصائح.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

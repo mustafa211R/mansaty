@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #0b1f3a;
+  --navy-dark: #071528;
+  --navy-soft: #132f55;
+  --gold: #c9a227;
+  --gold-dark: #a88212;
+  --cream: #f6f3ec;
+  --card: #ffffff;
+  --tx: #1d1d1f;
+  --tx2: #636369;
+  --line: rgba(11, 31, 58, 0.09);
+}
+
+html,
+body {
+  background-color: var(--cream);
+  color: var(--tx);
+  font-family: 'Noto Kufi Arabic', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-mono-tabular {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Print-only formal multi-page document */
+#print-report-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 14mm 16mm 14mm;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+    background: #ffffff !important;
+    color: #1d1d1f !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #app-shell,
+  .no-print {
+    display: none !important;
+  }
+
+  #print-report-root {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #1d1d1f !important;
+  }
+
+  #print-report-root * {
+    overflow: visible !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-heading-keep {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

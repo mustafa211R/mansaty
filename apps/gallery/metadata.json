@@ -1,0 +1,6 @@
+{
+  "name": "معرض منصة طالب | المعرض",
+  "description": "معرض منصة طالب — منصة عرض وتوثيق مشاريع الطلبة العلمية والهندسية. تطوير الأستاذ مصطفى رحيم فندي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

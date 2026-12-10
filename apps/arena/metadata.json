@@ -1,0 +1,6 @@
+{
+  "name": "ميدان الذكاء | منصة طالب",
+  "description": "لعبة اختبار الذكاء والمعرفة العلمية باللغة العربية على منصة طالب — تحدي العشرة أسئلة، وسائل المساعدة، لوحة المتصدرين، وقسم العقل الرياضي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

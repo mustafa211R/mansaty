@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1f3a">
+  <title>طالب | منصة تعليمية مدرسية</title>
+  <meta name="description" content="طالب - منصة تعليمية مدرسية بإشراف الأستاذ مصطفى رحيم فندي. المجتمع، الكورسات، المختبر، ألعاب العقل، الاختبارات، والمكتبة.">
+  <meta name="author" content="الأستاذ مصطفى رحيم فندي">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://m-mns.vercel.app/">
+
+  <meta property="og:title" content="طالب | منصة تعليمية مدرسية">
+  <meta property="og:description" content="منصة تعليمية مدرسية شاملة وسهلة الاستخدام على الهاتف والحاسوب.">
+  <meta property="og:image" content="logo.jfif">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-dark: #071528;
+      --gold: #c9a227;
+      --gold-dark: #a88212;
+      --cream: #f6f3ec;
+      --card: #ffffff;
+      --tx: #1d1d1f;
+      --tx2: #636369;
+      --line: rgba(11, 31, 58, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      background: var(--cream);
+      color: var(--tx);
+      font-family: -apple-system, BlinkMacSystemFont, 'Noto Kufi Arabic', 'Segoe UI', Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(78px + env(safe-area-inset-bottom));
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    svg { display: block; }
+
+    /* ===== الشريط العلوي المبسط ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--navy);
+      color: #fff;
+      border-bottom: 2px solid rgba(201, 162, 39, 0.4);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .topbar-in {
+      max-width: 960px;
+      margin: 0 auto;
+      height: 56px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .menu-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+    .menu-btn:active { transform: scale(0.96); }
+    .menu-btn svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 2.2; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 16.5px;
+      color: #fff;
+    }
+
+    .brand-logo, .brand-fb {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1.5px solid var(--gold);
+      object-fit: contain;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .brand-fb {
+      display: grid;
+      place-items: center;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .top-lab-btn {
+      min-height: 40px;
+      padding: 0 13px;
+      border-radius: 9999px;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: transform 0.15s ease;
+    }
+    .top-lab-btn:active { transform: scale(0.96); }
+    .top-lab-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+
+    /* ===== ترحيب موجز وبسيط ===== */
+    .welcome {
+      background: linear-gradient(135deg, var(--navy), #132f55);
+      color: #fff;
+      padding: 16px 14px 18px;
+      text-align: center;
+    }
+
+    .welcome-in {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .welcome h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .welcome p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* ===== المحتوى الرئيسي ===== */
+    .main-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px 20px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .sec-head h2 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .sec-head button {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-dark);
+      min-height: 36px;
+      padding: 4px 6px;
+    }
+
+    /* شبكة بسيطة من عمودين على الهاتف وثلاثة على الحاسوب */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tile {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 112px;
+      box-shadow: 0 2px 10px rgba(11, 31, 58, 0.04);
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tile:hover {
+      border-color: rgba(201, 162, 39, 0.5);
+      box-shadow: 0 8px 20px rgba(11, 31, 58, 0.08);
+    }
+    .tile:active { transform: scale(0.97); }
+
+    .tile.featured {
+      grid-column: span 2;
+      flex-direction: row;
+      align-items: center;
+      min-height: 76px;
+      padding: 14px 15px;
+      background: linear-gradient(135deg, #ffffff, #fcf8ec);
+      border-color: rgba(201, 162, 39, 0.35);
+    }
+
+    .tile-ic {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .tile-ic svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .tile-ic.navy { background: rgba(11, 31, 58, 0.08); color: var(--navy); }
+    .tile-ic.gold { background: rgba(201, 162, 39, 0.16); color: var(--gold-dark); }
+
+    .tile-txt { min-width: 0; flex: 1; }
+    .tile-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.35;
+      margin-bottom: 2px;
+    }
+    .tile-desc {
+      font-size: 11.5px;
+      color: var(--tx2);
+      line-height: 1.4;
+    }
+
+    .tile-arrow {
+      width: 18px;
+      height: 18px;
+      stroke: var(--gold-dark);
+      fill: none;
+      stroke-width: 2.2;
+      flex-shrink: 0;
+    }
+
+    /* ===== القائمة الجانبية (باقي التبويبات) ===== */
+    .drawer-back {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(11, 31, 58, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .drawer-back.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      z-index: 71;
+      width: min(84vw, 320px);
+      background: #fff;
+      box-shadow: -10px 0 30px rgba(11, 31, 58, 0.28);
+      transform: translateX(104%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 15px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--gold);
+    }
+    .drawer-head strong { font-size: 15px; font-weight: 800; }
+
+    .drawer-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      display: grid;
+      place-items: center;
+    }
+    .drawer-close svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .drawer-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--tx2);
+      padding: 0 6px 5px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 6px;
+    }
+
+    .drawer-list { display: flex; flex-direction: column; gap: 6px; }
+
+    .drawer-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      min-height: 48px;
+      border-radius: 12px;
+      background: #faf8f3;
+      border: 1px solid rgba(11, 31, 58, 0.06);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .drawer-item:active { transform: scale(0.98); background: #f2ece0; }
+    .drawer-item svg { width: 19px; height: 19px; stroke: var(--gold-dark); fill: none; stroke-width: 2; flex-shrink: 0; }
+
+    /* ===== الشريط السفلي الثابت (4 تبويبات رئيسية) ===== */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(11, 31, 58, 0.1);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .bottom-in {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 62px;
+    }
+
+    .tab-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 48px;
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      position: relative;
+    }
+    .tab-item svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .tab-item.active { color: var(--gold-dark); }
+    .tab-item.active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 28px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--gold);
+    }
+    .tab-item:active { transform: scale(0.94); }
+
+    /* ===== الفوتر ===== */
+    .foot {
+      text-align: center;
+      font-size: 12px;
+      color: var(--tx2);
+      padding: 12px 16px 18px;
+    }
+
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .tile.featured { grid-column: span 3; }
+      .welcome h1 { font-size: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <div class="topbar-in">
+      <button type="button" class="menu-btn" id="openDrawerBtn" aria-label="فتح القائمة الجانبية" aria-expanded="false">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span>القائمة</span>
+      </button>
+
+      <div class="brand">
+        <img src="logo.jfif" alt="شعار منصة طالب" class="brand-logo" onerror="this.hidden=true;document.getElementById('miniLogoFb').hidden=false;">
+        <span id="miniLogoFb" class="brand-fb" hidden>ط</span>
+        <span>منصة طالب</span>
+      </div>
+
+      <a href="lab/index.html" class="top-lab-btn">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5.4a2 2 0 0 1-.4 1.2L4.6 17a2 2 0 0 0 1.6 3.2h11.6a2 2 0 0 0 1.6-3.2L14.4 9.6a2 2 0 0 1-.4-1.2V3"/><path d="M7.5 14h9"/></svg>
+        <span>المختبر</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ترحيب موجز -->
+  <section class="welcome">
+    <div class="welcome-in">
+      <h1>أقسام منصة طالب</h1>
+      <p>اختر القسم المطلوب مباشرة أو افتح القائمة الجانبية لباقي الأدوات</p>
+    </div>
+  </section>
+
+  <!-- الشبكة المبسطة لجميع الأقسام -->
+  <!-- الشبكة المبسطة لجميع الأقسام -->
+  <main class="main-wrap">
+
+    <div class="sec-head">
+      <h2>التعلّم والمختبر</h2>
+      <button type="button" id="quickMoreBtn">كل التبويبات ☰</button>
+    </div>
+
+    <div class="grid">
+      <!-- حقل المختبر الجديد (يذهب إلى مجلد lab) -->
+      <a href="lab/index.html" class="tile featured">
+        <div class="tile-ic gold">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5.4a2 2 0 0 1-.4 1.2L4.6 17a2 2 0 0 0 1.6 3.2h11.6a2 2 0 0 0 1.6-3.2L14.4 9.6a2 2 0 0 1-.4-1.2V3"/><path d="M7.5 14h9"/></svg>
+        </div>
+        <div class="tile-txt">
+          <div class="tile-title">المختبر</div>
+          <div class="tile-desc">تجارب علمية وتطبيقات تفاعلية</div>
+        </div>
+        <svg class="tile-arrow" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+
+      <!-- المجتمع -->
+      <a href="community/community.html" class="tile">
+        <div class="tile-ic gold">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="tile-txt">
+          <div class="tile-title">المجتمع</div>
+          <div class="tile-desc">أسئلة وتفاعل الطلاب والأساتذة</div>
+        </div>
+      </a>
+
+      <!-- الكورسات -->
+      <a href="course/list.html" class="tile">
+        <div class="tile-ic navy">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div class="tile-txt">
+          <div class="tile-title">الكورسات</div>
+          <div class="tile-desc">دروس وامتحانات وشهادات</div>
+        </div>
+      </a>
+
+      <!-- ألعاب العقل -->
+      <a href="brain/index.html" class="tile">
+        <div class="tile-ic gold">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>
+        </div>
+        <div class="tile-txt">
+          <div class="tile-title">ألعاب العقل</div>
+          <div class="tile-desc">تحديات ذهنية لتنشيط التركيز</div>
+        </div>
+      </a>
+
+      <!-- اختبر نفسك -->
+      <a href="challenges/index.html" class="tile">
+        <div class="tile-ic navy">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+        </div>
+        <div class="tile-txt">
+          <div class="tile-title">اختبر نفسك</div>
+          <div class="tile-desc">قيّم مستواك واختبر معلوماتك</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="sec-head">
+      <h2>المشاهدة والمكتبة والتشخيص</h2>
+    </div>
+
+    <div class="grid">
+      <!-- قسم المشاهدة -->
+      <a href="you_tube/home.html" class="tile">
+        <div class="tile-ic gold">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3v6Z"/></svg>
+        </div>
+        <div class="tile-txt">
+          <div class="tile-title">قسم المشاهدة</div>
+          <div class="tile-desc">شروحات فيديو للمناهج</div>
+        </div>
+      </a>
+
+      <!-- الكتب والملازم -->
+      <a href="books/home.html" class="tile">
+        <div class="tile-ic navy">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <div class="tile-txt">
+          <div class="tile-title">الكتب والملازم</div>
+          <div class="tile-desc">ملخصات وأسئلة وزارية</div>
+        </div>
+      </a>
+
+      <!-- نموذج تشخيص AZ (الطالب) -->
+      <a href="az/index.html" class="tile">
+        <div class="tile-ic gold">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8a3 3 0 0 0-3 3"/></svg>
+        </div>
+        <div class="tile-txt">
+          <div class="tile-title">تشخيص AZ (الطالب)</div>
+          <div class="tile-desc">تحليل الشخصية الدراسية</div>
+        </div>
+      </a>
+
+      <!-- نموذج تشخيص AZ (الأستاذ) -->
+      <a href="az-teacher/teachers/index.html" class="tile">
+        <div class="tile-ic navy">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div class="tile-txt">
+          <div class="tile-title">تشخيص AZ (الأستاذ)</div>
+          <div class="tile-desc">تحليل الأسلوب التدريسي</div>
+        </div>
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="foot">
+    © <span id="year"></span> منصة طالب — تأسيس الأستاذ مصطفى رحيم فندي
+  </footer>
+
+  <!-- القائمة الجانبية لباقي التبويبات -->
+  <div class="drawer-back" id="drawerBack"></div>
+  <aside class="drawer" id="sideDrawer" role="dialog" aria-label="القائمة الجانبية" aria-hidden="true">
+    <div class="drawer-head">
+      <strong>باقي التبويبات والأقسام</strong>
+      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="إغلاق القائمة">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div>
+        <div class="drawer-label">المختبر والمشاهدة والمكتبة</div>
+        <div class="drawer-list">
+          <a href="lab/index.htmlindex.html" class="drawer-item">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5.4a2 2 0 0 1-.4 1.2L4.6 17a2 2 0 0 0 1.6 3.2h11.6a2 2 0 0 0 1.6-3.2L14.4 9.6a2 2 0 0 1-.4-1.2V3"/><path d="M7.5 14h9"/></svg>
+            <span>المختبر</span>
+          </a>
+          <a href="you_tube/home.html" class="drawer-item">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3v6Z"/></svg>
+            <span>قسم المشاهدة</span>
+          </a>
+          <a href="books/home.html" class="drawer-item">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>الكتب والملازم</span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="drawer-label">نماذج تشخيص AZ</div>
+        <div class="drawer-list">
+          <a href="az/index.html" class="drawer-item">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>نموذج تشخيص AZ (الطالب)</span>
+          </a>
+          <a href="az-teacher/teachers/index.html" class="drawer-item">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <span>نموذج تشخيص AZ (الأستاذ)</span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="drawer-label">الأقسام الرئيسية</div>
+        <div class="drawer-list">
+          <a href="community/community.html" class="drawer-item">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <span>المجتمع</span>
+          </a>
+          <a href="course/list.html" class="drawer-item">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>
+            <span>الكورسات</span>
+          </a>
+          <a href="brain/index.html" class="drawer-item">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44"/></svg>
+            <span>ألعاب العقل</span>
+          </a>
+          <a href="challenges/index.html" class="drawer-item">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+            <span>اختبر نفسك</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- الشريط السفلي الثابت للهاتف -->
+  <nav class="bottom-bar" aria-label="التنقل السريع">
+    <div class="bottom-in">
+      <a href="community/community.html" class="tab-item active">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>المجتمع</span>
+      </a>
+
+      <a href="course/list.html" class="tab-item">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        <span>الكورسات</span>
+      </a>
+
+      <a href="brain/index.html" class="tab-item">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>
+        <span>ألعاب العقل</span>
+      </a>
+
+      <a href="challenges/index.html" class="tab-item">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+        <span>اختبر نفسك</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    'use strict';
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const drawer = document.getElementById('sideDrawer');
+    const drawerBack = document.getElementById('drawerBack');
+    const openBtn = document.getElementById('openDrawerBtn');
+    const quickMoreBtn = document.getElementById('quickMoreBtn');
+    const closeBtn = document.getElementById('closeDrawerBtn');
+
+    function openDrawer() {
+      drawer.classList.add('open');
+      drawerBack.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+      openBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      drawerBack.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    openBtn.addEventListener('click', openDrawer);
+    if (quickMoreBtn) quickMoreBtn.addEventListener('click', openDrawer);
+    closeBtn.addEventListener('click', closeDrawer);
+    drawerBack.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1f3a">
+  <title>طالب | منصة تعليمية مدرسية</title>
+  <meta name="description" content="طالب - منصة تعليمية مدرسية غير حكومية، بإشراف الأستاذ مصطفى رحيم فندي. موقع رسمي للتعليم المدرسي.">
+  <meta name="keywords" content="طالب, منصة تعليمية, مدرسة, تعليم, الأستاذ مصطفى رحيم فندي, منصة دراسية">
+  <meta name="author" content="الأستاذ مصطفى رحيم فندي">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://m-mns.vercel.app/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="طالب | منصة تعليمية مدرسية">
+  <meta property="og:description" content="منصة تعليمية مدرسية غير حكومية.">
+  <meta property="og:image" content="logo.jfif">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="طالب | منصة تعليمية مدرسية">
+  <meta name="twitter:description" content="منصة تعليمية مدرسية غير حكومية.">
+  <meta name="twitter:image" content="logo.jfif">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Kufi+Arabic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind & Fonts -->
+  <link href="package/dist/tailwind.css" rel="stylesheet">
+  <link href="fonts.css" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "طالب",
+    "alternateName": "منصة طالب التعليمية",
+    "url": "https://talib.edu/",
+    "logo": "logo.jfif",
+    "description": "منصة تعليمية مدرسية غير حكومية.",
+    "founder": {
+      "@type": "Person",
+      "name": "الأستاذ مصطفى رحيم فندي"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --oxford-blue: #0b1f3a;
+      --oxford-gold: #c9a227;
+      --oxford-cream: #f6f3ec;
+      --sf-text-primary: #1d1d1f;
+      --sf-text-secondary: #6e6e73;
+      --sf-text-tertiary: #86868b;
+    }
+
+    * { -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--oxford-cream);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Noto Kufi Arabic', 'Helvetica Neue', Arial, sans-serif;
+      color: var(--sf-text-primary);
+      font-weight: 400;
+      font-size: 17px;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Noto Kufi Arabic', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.022em;
+      color: var(--sf-text-primary);
+      margin: 0;
+    }
+
+    p, span, a, li, div {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Noto Kufi Arabic', sans-serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-bg {
+      background:
+        linear-gradient(rgba(11,31,58,0.85), rgba(11,31,58,0.92)),
+        url('logo.jfif') center/cover no-repeat;
+    }
+
+    .gold-line {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--oxford-gold), transparent);
+    }
+
+    .btn-primary {
+      background: var(--oxford-gold);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+      transition: all .25s cubic-bezier(0.25, 0.1, 0.25, 1);
+      box-shadow: 0 4px 14px rgba(201,162,39,0.35);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Noto Kufi Arabic', sans-serif;
+    }
+    .btn-primary:hover {
+      background: #b8911f;
+      box-shadow: 0 6px 20px rgba(201,162,39,0.45);
+    }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-outline {
+      border: 2px solid var(--oxford-gold);
+      color: var(--oxford-gold);
+      font-weight: 600;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+      transition: all .25s cubic-bezier(0.25, 0.1, 0.25, 1);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Noto Kufi Arabic', sans-serif;
+    }
+    .btn-outline:hover {
+      background: rgba(201,162,39,0.1);
+    }
+    .btn-outline:active { transform: scale(0.97); }
+
+    .notice {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 50;
+      background: rgba(11,31,58,0.95);
+      color: var(--oxford-gold);
+      border: 1px solid var(--oxford-gold);
+      border-radius: 9999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Noto Kufi Arabic', sans-serif;
+    }
+
+    .crest {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: #fff;
+      padding: 8px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      border: 2px solid var(--oxford-gold);
+    }
+
+    .hero-title {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Noto Kufi Arabic', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .hero-subtitle {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Noto Kufi Arabic', sans-serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: rgba(255,255,255,0.82);
+    }
+
+    .section-title {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Noto Kufi Arabic', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.022em;
+      color: var(--sf-text-primary);
+    }
+
+    .section-title-gold {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Noto Kufi Arabic', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.022em;
+      color: var(--oxford-gold);
+    }
+
+    .section-text {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Noto Kufi Arabic', sans-serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--sf-text-secondary);
+    }
+
+    .section-text-light {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Noto Kufi Arabic', sans-serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: rgba(255,255,255,0.8);
+    }
+
+    strong {
+      font-weight: 600;
+      color: var(--sf-text-primary);
+    }
+
+    .section-text-light strong {
+      color: #ffffff;
+    }
+
+    /* ===== Social Icons ===== */
+    .social-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 9999px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      transition: all .25s cubic-bezier(0.25, 0.1, 0.25, 1);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Noto Kufi Arabic', sans-serif;
+      border: 2px solid transparent;
+    }
+
+    .social-btn i {
+      font-size: 18px;
+      transition: transform .25s ease;
+    }
+
+    .social-btn:hover i {
+      transform: scale(1.15);
+    }
+
+    .social-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* فيسبوك */
+    .social-btn.facebook {
+      background: #1877f2;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(24,119,242,0.35);
+    }
+    .social-btn.facebook:hover {
+      background: #0f5dc4;
+      box-shadow: 0 6px 20px rgba(24,119,242,0.45);
+    }
+
+    /* تلجرام */
+    .social-btn.telegram {
+      background: #229ed9;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(34,158,217,0.35);
+    }
+    .social-btn.telegram:hover {
+      background: #1a7fb0;
+      box-shadow: 0 6px 20px rgba(34,158,217,0.45);
+    }
+
+    /* أيقونات التواصل في الفوتر */
+    .footer-social {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .footer-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      color: #c9a227;
+      font-size: 18px;
+      text-decoration: none;
+      transition: all .25s cubic-bezier(0.25, 0.1, 0.25, 1);
+      border: 1px solid rgba(201,162,39,0.3);
+    }
+
+    .footer-social a:hover {
+      background: var(--oxford-gold);
+      color: #0b1f3a;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(201,162,39,0.4);
+    }
+
+    .footer-social a:active {
+      transform: translateY(-1px) scale(0.95);
+    }
+
+    @media (max-width: 640px) {
+      .crest { width: 96px; height: 96px; }
+      .notice { font-size: 11px; padding: 6px 12px; }
+      html, body { font-size: 16px; }
+      .social-btn { padding: 9px 16px; font-size: 14px; }
+      .social-btn i { font-size: 16px; }
+    }
+
+    /* ===== عدّاد الزيارات ===== */
+    .visits {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+      padding: 8px 18px 8px 10px;
+      border-radius: 9999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(201,162,39,0.45);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+      color: rgba(255,255,255,0.85);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .visits.show {
+      display: inline-flex;
+      animation: visitsIn .6s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+    }
+    .visits-ic {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(201,162,39,0.18);
+      color: var(--oxford-gold);
+      font-size: 14px;
+    }
+    .visits-lbl { white-space: nowrap; }
+    .visits-num {
+      direction: ltr;
+      min-width: 1.5ch;
+      color: var(--oxford-gold);
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .visits.loading .visits-num { opacity: .55; animation: visitsPulse 1s ease-in-out infinite; }
+    @keyframes visitsIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes visitsPulse { 50% { opacity: .25; } }
+    @media (prefers-reduced-motion: reduce) {
+      .visits.show, .visits.loading .visits-num { animation: none; }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+  <!-- الهيدر -->
+  <header class="hero-bg text-white">
+    <div class="max-w-6xl mx-auto px-5 py-10 sm:py-16 flex flex-col items-center text-center">
+
+      <!-- الشعار -->
+      <img src="logo.jfif" alt="شعار منصة طالب" class="crest mb-6">
+
+      <!-- اسم الموقع -->
+      <h1 class="hero-title text-4xl sm:text-6xl">
+        منصة طالب  
+      </h1>
+
+      <div class="gold-line w-40 my-5"></div>
+
+      <!-- الوصف -->
+      <p class="hero-subtitle text-base sm:text-xl max-w-2xl leading-relaxed">
+       تعلم - نجاح - مثابرة
+      </p>
+
+      <!-- الأزرار -->
+      <div class="mt-10 flex flex-col sm:flex-row gap-4 w-full sm:w-auto px-2">
+        <a href="dashbord.html"
+           class="btn-primary rounded-full px-10 py-4 text-lg text-center w-full sm:w-auto">
+          <i class="fa-solid fa-graduation-cap" style="margin-inline-end: 8px;"></i>
+          ابدأ
+        </a>
+        <a href="about.html"
+           class="btn-outline rounded-full px-10 py-4 text-lg text-center w-full sm:w-auto">
+          <i class="fa-solid fa-circle-info" style="margin-inline-end: 8px;"></i>
+          حول
+        </a>
+      </div>
+
+      <!-- عدّاد الزيارات (القيمة تُقرأ من Google Sheet) -->
+      <div class="visits" id="visitsBox" role="status" aria-live="polite">
+        <span class="visits-ic"><i class="fa-solid fa-eye"></i></span>
+        <span class="visits-lbl">عدد الزيارات</span>
+        <b class="visits-num" id="visitsNum">···</b>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- المحتوى الرسمي المختصر -->
+  <main class="flex-1">
+
+    <!-- قسم ابدأ -->
+    <section id="start" class="max-w-4xl mx-auto px-5 py-14 text-center">
+      <h2 class="section-title text-2xl sm:text-3xl mb-4">ابدأ رحلتك التعليمية</h2>
+      <div class="gold-line w-24 mx-auto mb-6"></div>
+      <p class="section-text leading-relaxed max-w-xl mx-auto">
+        انضم إلى منصة <strong>طالب</strong> وابدأ مسارك الدراسي وفق منهجية رسمية رصينة.
+      </p>
+      <a href="dashbord.html"
+         class="btn-primary inline-block mt-8 rounded-full px-10 py-3 text-lg">
+        <i class="fa-solid fa-arrow-left" style="margin-inline-end: 8px;"></i>
+        ابدأ الآن
+      </a>
+    </section>
+
+    <!-- قسم حول -->
+    <section id="about" class="bg-[#0b1f3a] text-white py-14">
+      <div class="max-w-4xl mx-auto px-5 text-center">
+        <h2 class="section-title-gold text-2xl sm:text-3xl mb-4">حول المنصة</h2>
+        <div class="gold-line w-24 mx-auto mb-6"></div>
+        <p style="color: #4c4c4d;" class="leading-relaxed max-w-xl mx-auto">
+          منصة <strong>طالب</strong> منصة تعليمية مجانية غير حكومية، تأسست بإشراف
+          <strong>   الأستاذ مصطفى رحيم فندي </strong>تهدف الى مساعدة الطلاب في الدراسة عبر احدث الطرق التعليمية </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- الحقوق -->
+  <footer class="bg-[#081729] text-gray-900 py-6 text-center text-sm px-4">
+    <div class="gold-line w-32 mx-auto mb-4"></div>
+
+    <!-- أيقونات التواصل في الفوتر -->
+    <div class="footer-social">
+      <a href="https://www.facebook.com/share/14qDAuJiNEY/" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك منصة طالب">
+        <i class="fa-brands fa-facebook-f"></i>
+      </a>
+      <a href="https://t.me/m_mns_edu" target="_blank" rel="noopener noreferrer" aria-label="تلجرام منصة طالب">
+        <i class="fa-brands fa-telegram"></i>
+      </a>
+    </div>
+
+    <p>© <span id="year"></span> منصة طالب — جميع الحقوق محفوظة</p>
+    <p class="mt-1 text-xs text-gray-900">تأسيس: الأستاذ مصطفى رحيم فندي</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- عدّاد الزيارات -->
+  <script>
+  /* ============================================================
+     عدّاد الزيارات — مبني على منطق visits-check المُتحقَّق منه
+     ============================================================ */
+  (function () {
+    'use strict';
+    var VISITS = {
+      SHEET_ID:   '1wWDvSJ1Qo31zvdN_qmGyFsLmrvSOmnq_E2CdVSbj9LE',
+      SHEET_NAME: 'Summary',
+      SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzphFJSBFS9yObZHeIrExPM7fpLECNWf6bdBOq8R5BM3ybxvVyTDMHRHppJ8dEFPBn5/exec'
+    };
+
+    var isSet = function (v) { return !!v && !/^PUT_/.test(v); };
+    var box = document.getElementById('visitsBox');
+    var numEl = document.getElementById('visitsNum');
+    if (!box || !numEl || !isSet(VISITS.SHEET_ID)) {
+      console.warn('[Visits] Missing visitsBox/visitsNum or SHEET_ID');
+      return;
+    }
+
+    /* ---------- تخزين آمن ---------- */
+    function lsGet(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function lsSet(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
+
+    function visitorId() {
+      var v = lsGet('mns_vid');
+      if (!v || !/^[A-Za-z0-9_-]{8,40}$/.test(v)) {
+        v = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+        lsSet('mns_vid', v);
+      }
+      return v;
+    }
+    function deviceType() {
+      var ua = navigator.userAgent || '';
+      if (/iPad|Tablet/i.test(ua)) return 'tablet';
+      if (/Mobi|Android|iPhone/i.test(ua)) return 'mobile';
+      return 'desktop';
+    }
+    function refHost() {
+      try { var h = new URL(document.referrer).hostname; return h === location.hostname ? '' : h; }
+      catch (e) { return ''; }
+    }
+
+    /* ---------- عرض الرقم مع حركة عدّ ---------- */
+    var fmt = function (n) { return new Intl.NumberFormat('en-US').format(n); };
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cur = 0, anim = 0, hasValue = false;
+    function render(n) {
+      hasValue = true;
+      box.classList.remove('loading');
+      var id = ++anim, from = cur;
+      if (reduce || from === n) { cur = n; numEl.textContent = fmt(n); return; }
+      var t0 = performance.now(), dur = Math.min(1400, 500 + Math.abs(n - from) * 3);
+      requestAnimationFrame(function step(t) {
+        if (id !== anim) return;
+        var p = Math.min(1, Math.max(0, (t - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
+        cur = Math.round(from + (n - from) * e);
+        numEl.textContent = fmt(cur);
+        if (p < 1) requestAnimationFrame(step);
+      });
+    }
+
+    /* ---------- قراءة المجموع من رابط الـ Sheet (Google Visualization) ---------- */
+    function readTotal() {
+      console.log('[Visits] 1. Reading total from Google Sheet...');
+      return new Promise(function (resolve, reject) {
+        var cb = '__mnsVisits' + Math.random().toString(36).slice(2, 8);
+        var s = document.createElement('script');
+        var done = false;
+        var tm = setTimeout(function () { fail('sheet: لا استجابة من رابط الـ Sheet خلال 10 ثوانٍ'); }, 10000);
+        function clean() {
+          clearTimeout(tm);
+          try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+          if (s.parentNode) s.parentNode.removeChild(s);
+        }
+        function fail(msg) { if (done) return; done = true; clean(); reject(new Error(msg)); }
+        window[cb] = function (res) {
+          if (done) return;
+          done = true; clean();
+          try {
+            if (!res || res.status !== 'ok') {
+              var er = res && res.errors && res.errors[0];
+              throw new Error('sheet: ' + (er ? (er.detailed_message || er.message || er.reason) : 'رد غير متوقع'));
+            }
+            var rows = (res.table && res.table.rows) || [];
+            var row = null, i;
+            for (i = 0; i < rows.length; i++) {
+              var c = rows[i].c;
+              if (c && c[0] && /total/i.test(String(c[0].v == null ? '' : c[0].v))) { row = rows[i]; break; }
+            }
+            if (!row) row = rows[0];
+            var raw = row && row.c && row.c[1] ? row.c[1].v : null;
+            var v = typeof raw === 'number' ? raw : parseFloat(raw);
+            if (!isFinite(v)) throw new Error('sheet: لم أجد رقم المجموع في الورقة ' + VISITS.SHEET_NAME);
+            var total = Math.max(0, Math.round(v));
+            console.log('[Visits] 1. Sheet read OK. Total =', total);
+            resolve(total);
+          } catch (e) { reject(e); }
+        };
+        s.onerror = function () { fail('sheet: تعذّر تحميل رابط الـ Sheet (غير مشارك للعامة أو محجوب)'); };
+        s.onload = function () { fail('sheet: الاستجابة ليست بيانات — الملف غير مشارك للعامة أو اسم الورقة خطأ'); };
+        s.async = true;
+        s.src = 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(VISITS.SHEET_ID) +
+                '/gviz/tq?tqx=out:json;responseHandler:' + cb +
+                '&sheet=' + encodeURIComponent(VISITS.SHEET_NAME) +
+                '&range=A1:B5&headers=1&_=' + Date.now();
+        document.head.appendChild(s);
+      });
+    }
+
+    /* ---------- نفس منطق callScript من visits-check لتسجيل الزيارة ---------- */
+    function callScript(opts) {
+      return fetch(VISITS.SCRIPT_URL, opts).then(function (r) {
+        return r.text().then(function (t) {
+          return { status: r.status, text: t };
+        });
+      });
+    }
+
+    function sendHit() {
+      var payload = {
+        action: 'hit',
+        vid: visitorId(),
+        page: location.pathname || '/',
+        dev: deviceType(),
+        ref: refHost()
+      };
+      var bodyStr = JSON.stringify(payload);
+      console.log('[Visits] 2. Sending POST hit to Apps Script...', payload);
+
+      return callScript({
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        redirect: 'follow',
+        body: bodyStr
+      }).then(function (r) {
+        console.log('[Visits] 2. Script raw response (' + r.status + '):', r.text);
+        var j = null;
+        try { j = JSON.parse(r.text); } catch (e) {}
+        if (!j) throw new Error('الرد ليس JSON: ' + r.text.slice(0, 200));
+        return j;
+      }).catch(function (err) {
+        console.warn('[Visits] 2. Standard POST failed (' + (err && err.message) + '), trying no-cors fallback...', err);
+        return fetch(VISITS.SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: bodyStr,
+          keepalive: true
+        }).then(function () {
+          console.log('[Visits] 2. Fallback no-cors POST sent.');
+          return { ok: true, opaque: true };
+        });
+      });
+    }
+
+    var isBot = /bot|crawl|spider|slurp|headless|preview|facebookexternalhit/i.test(navigator.userAgent || '');
+    var DEBUG = /[?&]vdebug=1/.test(location.search);
+    var hitTotal = null;
+
+    function run() {
+      console.log('[Visits] Starting visit tracker...', { sheetId: VISITS.SHEET_ID, scriptUrl: VISITS.SCRIPT_URL, isBot: isBot });
+      box.classList.add('show', 'loading');
+      var cached = parseInt(lsGet('mns_v_last'), 10) || 0;
+      var problems = [];
+
+      // 1) إرسال الزيارة إلى Apps Script عند فتح الموقع
+      var hitP = Promise.resolve();
+      if (!isBot && isSet(VISITS.SCRIPT_URL)) {
+        hitP = sendHit().then(function (r) {
+          if (r && r.ok) {
+            if (r.opaque) {
+              setTimeout(function () {
+                readTotal().then(function (n) {
+                  render(n); lsSet('mns_v_last', String(n));
+                }, function () {});
+              }, 1200);
+            } else {
+              console.log('[Visits] 2. Hit result:', r.counted ? 'NEW visit recorded!' : 'Already counted within 30m cooldown for this visitor.', r);
+              if (isFinite(r.total)) {
+                hitTotal = r.total;
+                render(r.total);
+                lsSet('mns_v_last', String(r.total));
+              }
+            }
+          } else {
+            var msg = 'script: ' + ((r && r.error) || 'رد غير متوقع من السكربت');
+            console.error('[Visits]', msg, r);
+            problems.push(msg);
+          }
+        }, function (e) {
+          var msg = 'script: تعذّر الوصول للسكربت (' + (e && e.message) + ')';
+          console.error('[Visits]', msg, e);
+          problems.push(msg);
+        });
+      } else {
+        console.log('[Visits] 2. Hit skipped (isBot=' + isBot + ')');
+      }
+
+      // 2) قراءة المجموع من الـ Sheet
+      var readP = readTotal().then(function (n) {
+        if (hitTotal !== null) return;
+        render(n); lsSet('mns_v_last', String(n));
+      }, function (e) {
+        console.error('[Visits] Sheet read failed:', e);
+        problems.push(e && e.message);
+        if (cached && !hasValue) render(cached);
+      });
+
+      Promise.all([hitP, readP]).then(function () {
+        console.log('[Visits] Done.', { hasValue: hasValue, hitTotal: hitTotal, problems: problems });
+        if (DEBUG && problems.length) {
+          box.classList.add('show'); box.classList.remove('loading');
+          box.style.cssText = 'border-radius:16px;max-width:92%;white-space:normal;text-align:right';
+          box.querySelector('.visits-lbl').style.whiteSpace = 'normal';
+          box.querySelector('.visits-lbl').textContent = problems.join('  |  ');
+          if (!hasValue) numEl.textContent = '';
+        } else if (!hasValue) {
+          box.classList.remove('show');
+        }
+      });
+    }
+
+    if (document.visibilityState === 'visible') run();
+    else document.addEventListener('visibilitychange', function f() {
+      if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', f); run(); }
+    });
+  })();
+  </script>
+
+</body>
+</html>
