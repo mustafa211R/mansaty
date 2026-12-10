@@ -4,7 +4,7 @@
   "type": "module",
   "description": "منصة طالب — موقع ثابت + دوال Vercel (api/). مصدر التطبيقات الثلاثة في apps/",
   "scripts": {
-    "build:apps": "cd apps && npm install && npm run build",
+    "build:apps": "cd apps && npm install --legacy-peer-deps && npm run build",
     "site": "node scripts/inject-head.mjs && node scripts/build-sitemap.mjs",
     "build:all": "npm run build:apps && npm run site"
   }
