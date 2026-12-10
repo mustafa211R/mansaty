@@ -1,5 +1,10 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 Disallow: /course/certificates.html
+Disallow: /course/certificate.html
+Disallow: /course/certificate_view.html
+Disallow: /offline.html
 
 Sitemap: https://m-mns.vercel.app/sitemap.xml
+Sitemap: https://m-mns.vercel.app/sitemap-gallery.xml

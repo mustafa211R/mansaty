@@ -6,8 +6,7 @@
   <title>منصتي - الصفوف الدراسية</title>
   <link href="../package/dist/tailwind.css" rel="stylesheet">
   <link href="../fonts.css" rel="stylesheet">
-  <link rel="icon" href="../logo.png" type="image/png">
-  <script src="../lucide.min.js"></script>
+<script src="../lucide.min.js"></script>
 
   <style>
     @keyframes fadeUp {
@@ -68,6 +67,19 @@
       transition: 0s;
     }
   </style>
+  <!-- MNS-PWA:START -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0b1f3a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="طالب">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+  <!-- MNS-PWA:END -->
 </head>
 
 <body class="bg-gradient-to-b from-indigo-50 via-white to-purple-100 font-[Cairo] min-h-screen flex flex-col">

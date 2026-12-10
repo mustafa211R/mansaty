@@ -328,6 +328,18 @@ svg{display:block}
 @media (min-width:640px){.tiles{grid-template-columns:repeat(4,1fr)}.hero-in h1{font-size:36px}}
 @media (max-width:420px){.nav-b{font-size:12.5px;padding:9px 10px;gap:5px}.nav-b svg{width:15px;height:15px}}
 </style>
+  <!-- MNS-PWA:START -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="طالب">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+  <!-- MNS-PWA:END -->
 </head>
 <body>
 

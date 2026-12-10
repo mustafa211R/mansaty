@@ -9,6 +9,19 @@
 <!-- صفحة مستقلة للتجربة. في منصة الطالب: أدرج <div id="sd-root"></div> + الملفات أدناه، واستدعِ SDQuiz.mount مع بيانات الطالب. -->
 <style>body{margin:0;background:linear-gradient(135deg,#0f172a,#1e1b4b 60%,#312e81);background-attachment:fixed;min-height:100vh;padding:12px}
 #sd-root .sd-head{color:#fff}#sd-root .sd-head p,#sd-root .sd-note{color:#cbd5e1}</style>
+  <!-- MNS-PWA:START -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0b1f3a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="طالب">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+  <!-- MNS-PWA:END -->
 </head>
 <body>
 <div id="sd-root"></div>

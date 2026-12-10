@@ -1,0 +1,43 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/lab", "destination": "/lab/", "permanent": true },
+    { "source": "/arena", "destination": "/arena/", "permanent": true },
+    { "source": "/gallery", "destination": "/gallery/", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/api/auth/verify", "destination": "/api/gallery?r=auth-verify" },
+    { "source": "/api/auth/session", "destination": "/api/gallery?r=auth-session" },
+    { "source": "/api/archive/status", "destination": "/api/gallery?r=archive-status" },
+    { "source": "/api/archive/sync", "destination": "/api/gallery?r=archive-sync" },
+    { "source": "/api/posts", "destination": "/api/gallery?r=posts" },
+    { "source": "/api/posts/:id/view", "destination": "/api/gallery?r=view&id=:id" },
+    { "source": "/api/posts/:id/react", "destination": "/api/gallery?r=react&id=:id" },
+    { "source": "/api/posts/:id", "destination": "/api/gallery?r=post&id=:id" },
+    { "source": "/api/client-geo", "destination": "/api/arena?r=geo" },
+    { "source": "/api/players/register", "destination": "/api/arena?r=register" },
+    { "source": "/api/players/sync", "destination": "/api/arena?r=sync" },
+    { "source": "/api/players/:id", "destination": "/api/arena?r=player&id=:id" },
+    { "source": "/api/leaderboard", "destination": "/api/arena?r=leaderboard" },
+    { "source": "/gallery/post/:id", "destination": "/api/gallery-page?id=:id" },
+    { "source": "/gallery/og-image/:id", "destination": "/api/og-image?id=:id" },
+    { "source": "/sitemap-gallery.xml", "destination": "/api/sitemap-gallery" }
+  ],
+  "functions": {
+    "api/gallery.js": { "maxDuration": 60 },
+    "api/arena.js": { "maxDuration": 30 },
+    "api/gallery-page.js": { "includeFiles": "gallery/index.html" }
+  },
+  "headers": [
+    { "source": "/sw.js", "headers": [
+      { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
+      { "key": "Service-Worker-Allowed", "value": "/" }
+    ] },
+    { "source": "/manifest.webmanifest", "headers": [
+      { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" },
+      { "key": "Cache-Control", "value": "public, max-age=3600" }
+    ] },
+    { "source": "/icons/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] },
+    { "source": "/(lab|arena|gallery)/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ]
+}
