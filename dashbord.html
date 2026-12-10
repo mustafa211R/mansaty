@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#0b1f3a">
   <title>طالب | منصة تعليمية مدرسية</title>
   <meta name="description" content="طالب - منصة تعليمية مدرسية بإشراف الأستاذ مصطفى رحيم فندي. المجتمع، الكورسات، المختبر، ألعاب العقل، الاختبارات، والمكتبة.">
@@ -45,8 +45,11 @@
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
-      overflow-x: hidden;
     }
+
+    /* overflow-x على html فقط (يُنقل للـ viewport)، وclip على body لأنه لا يجعله حاوية تمرير */
+    html { overflow-x: hidden; }
+    body { overflow-x: clip; }
 
     body {
       display: flex;
@@ -476,7 +479,10 @@
 
     /* ===== تحسينات التطبيق على الهاتف ===== */
     html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-    body { min-height: 100vh; min-height: 100dvh; overscroll-behavior-y: none; touch-action: manipulation; }
+    html { overscroll-behavior-y: none; }
+    body { min-height: 100vh; min-height: 100dvh; }
+    /* السماح بالتمرير فقط ومنع التكبير/التصغير بالقرص والنقر المزدوج */
+    html, body { touch-action: pan-x pan-y; }
     .topbar-in, .main-wrap, .welcome-in { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
     .topbar-in { padding-top: 0; padding-bottom: 0; }
     .tile { min-width: 0; }
@@ -840,6 +846,14 @@
   <script>
     'use strict';
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // منع التكبير/التصغير (iOS Safari يتجاهل user-scalable=no)
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach((ev) => {
+      document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+    });
+    document.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
 
     const drawer = document.getElementById('sideDrawer');
     const drawerBack = document.getElementById('drawerBack');
