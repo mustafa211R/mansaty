@@ -34,6 +34,7 @@ import {
   playVictorySound,
   playWrongSound,
 } from '../utils/soundFx';
+import { enrichCognitiveProfile } from '../utils/cognitiveMetrics';
 
 interface QuizArenaProps {
   player: PlayerProfile;
@@ -114,7 +115,7 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
         new Set([...(latest.answeredQuestionIds || []), ...roundSeenIdsRef.current])
       );
       const roundProgress = Math.round((correctInRound / 10) * 100);
-      const nextProfile: PlayerProfile = {
+      const nextProfile: PlayerProfile = enrichCognitiveProfile({
         ...latest,
         bestScore: Math.max(latest.bestScore, earnedInRound),
         totalScore: latest.totalScore + earnedInRound,
@@ -127,7 +128,7 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
           Math.min(10, correctInRound + (outcome === 'lost' ? 1 : 0)),
         answeredQuestionIds: mergedAnswered,
         updatedAt: new Date().toISOString(),
-      };
+      });
 
       await onPlayerUpdate(nextProfile);
     },

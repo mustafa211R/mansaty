@@ -49,6 +49,15 @@ export interface QuizQuestion {
   correctIndex: 0 | 1 | 2 | 3;
 }
 
+export type ThinkingStyle =
+  | 'مستكشف معرفي'
+  | 'تحليلي منطقي'
+  | 'هندسي بصري'
+  | 'فلسفي عميق'
+  | 'عقلية الخدع السحرية'
+  | 'تخيلي إبداعي'
+  | 'استراتيجي متكامل';
+
 export interface PlayerProfile {
   uniqueId: string;
   name: string;
@@ -66,6 +75,12 @@ export interface PlayerProfile {
   correctAnswers: number;
   questionsAnswered: number;
   answeredQuestionIds: number[];
+  estimatedIQ: number;
+  thinkingStyle: string;
+  mindGamesPlayed: number;
+  mindGamesWon: number;
+  articlesRead: number;
+  secretsDiscovered: number;
   createdAt: string;
   updatedAt: string;
 }
@@ -86,6 +101,12 @@ export interface LeaderboardEntry {
   gamesWon: number;
   correctAnswers: number;
   questionsAnswered: number;
+  estimatedIQ: number;
+  thinkingStyle: string;
+  mindGamesPlayed: number;
+  mindGamesWon: number;
+  articlesRead: number;
+  secretsDiscovered: number;
   createdAt: string;
   updatedAt: string;
 }

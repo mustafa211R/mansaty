@@ -23,6 +23,10 @@ function normalize(raw) {
     progress: num(raw.progress, 0, 100), gamesPlayed: num(raw.gamesPlayed), gamesWon: num(raw.gamesWon),
     correctAnswers: num(raw.correctAnswers), questionsAnswered: num(raw.questionsAnswered),
     answeredQuestionIds: (Array.isArray(raw.answeredQuestionIds) ? raw.answeredQuestionIds : []).map(Number).filter(Number.isFinite),
+    estimatedIQ: Number(raw.estimatedIQ) ? num(raw.estimatedIQ, 90, 165) : 96,
+    thinkingStyle: typeof raw.thinkingStyle === 'string' && raw.thinkingStyle.trim() ? raw.thinkingStyle.trim() : 'مستكشف معرفي',
+    mindGamesPlayed: num(raw.mindGamesPlayed), mindGamesWon: num(raw.mindGamesWon),
+    articlesRead: num(raw.articlesRead), secretsDiscovered: num(raw.secretsDiscovered),
     createdAt: String(raw.createdAt || new Date().toISOString()),
     updatedAt: String(raw.updatedAt || new Date().toISOString()),
   };
@@ -36,15 +40,42 @@ function clientIp(req) {
 }
 function decodeHdr(v) { try { return decodeURIComponent(String(v || '')); } catch { return String(v || ''); } }
 
+const ipCache = new Map();
+// أسماء مدن/محافظات عراقية شائعة بالعربية (احتياط إذا أعادت الترويسة الاسم بالإنجليزية)
+const IQ_PLACES = { najaf: 'النجف', 'an najaf': 'النجف', baghdad: 'بغداد', basra: 'البصرة', 'al basrah': 'البصرة', karbala: 'كربلاء', "karbala'": 'كربلاء', mosul: 'الموصل', nineveh: 'نينوى', erbil: 'أربيل', arbil: 'أربيل', kirkuk: 'كركوك', "at ta'mim": 'كركوك', sulaymaniyah: 'السليمانية', 'as sulaymaniyah': 'السليمانية', hillah: 'الحلة', babylon: 'بابل', babil: 'بابل', nasiriyah: 'الناصرية', 'dhi qar': 'ذي قار', amarah: 'العمارة', maysan: 'ميسان', diwaniyah: 'الديوانية', 'al qadisiyah': 'القادسية', samawah: 'السماوة', 'al muthanna': 'المثنى', kut: 'الكوت', wasit: 'واسط', ramadi: 'الرمادي', anbar: 'الأنبار', 'al anbar': 'الأنبار', tikrit: 'تكريت', 'salah ad din': 'صلاح الدين', baqubah: 'بعقوبة', diyala: 'ديالى', duhok: 'دهوك', dahuk: 'دهوك', fallujah: 'الفلوجة' };
+const arPlace = (v) => IQ_PLACES[String(v || '').trim().toLowerCase()] || v;
+const PRIVATE_IP = /^(10\.|127\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|::1|fc|fd|0\.0\.0\.0|$)/i;
+let regionNames = null;
+try { regionNames = new Intl.DisplayNames(['ar'], { type: 'region' }); } catch {}
+
+// تحديد الدولة والمنطقة من عنوان IP: ترويسات Vercel أولاً ثم ip-api (بالعربية) ثم المنطقة الزمنية.
+// source = 'ip' عندما يُحدَّد الموقع فعلاً من الـ IP.
 async function geo(req, tz) {
   const ip = clientIp(req);
   const cc = String(req.headers['x-vercel-ip-country'] || '').toUpperCase();
-  if (cc && cc !== 'XX' && cc !== 'ZZ') {
-    const region = decodeHdr(req.headers['x-vercel-ip-city']) || decodeHdr(req.headers['x-vercel-ip-country-region']) || 'المنطقة الرئيسية';
-    return { ip, country: COUNTRY[cc] || cc, region };
+  const hdrCity = decodeHdr(req.headers['x-vercel-ip-city']);
+  const hdrRegion = decodeHdr(req.headers['x-vercel-ip-country-region']);
+
+  let lookup = ipCache.get(ip);
+  if (!lookup && ip && !PRIVATE_IP.test(ip)) {
+    try {
+      const r = await fetch(`http://ip-api.com/json/${encodeURIComponent(ip)}?lang=ar&fields=status,country,countryCode,regionName,city`, { signal: AbortSignal.timeout(2200) });
+      const d = r.ok ? await r.json() : null;
+      if (d && d.status === 'success') {
+        lookup = { country: d.country, region: d.regionName || d.city || '' };
+        ipCache.set(ip, lookup);
+      }
+    } catch {}
+  }
+
+  const validCc = cc && cc !== 'XX' && cc !== 'ZZ';
+  if (validCc || lookup) {
+    const country = (validCc && (regionNames?.of(cc) || COUNTRY[cc])) || lookup?.country || cc;
+    const region = lookup?.region || arPlace(hdrCity) || arPlace(hdrRegion) || 'المنطقة الرئيسية';
+    return { ip, country, region, source: 'ip' };
   }
   const t = TZ[tz];
-  return t ? { ip, country: t[0], region: t[1] } : { ip, country: 'العراق', region: 'بغداد' };
+  return t ? { ip, country: t[0], region: t[1], source: 'tz' } : { ip, country: 'العراق', region: 'بغداد', source: 'default' };
 }
 
 async function remoteList(url) {
@@ -107,8 +138,8 @@ export default async function handler(req, res) {
         ...b, uniqueId: id, name, role,
         specialization: role === 'teacher' && typeof b.specialization === 'string' ? b.specialization : '',
         ip: g.ip,
-        country: b.country && b.country !== 'غير محدد' ? b.country : g.country,
-        region: b.region && b.region !== 'المنطقة العامة' ? b.region : g.region,
+        country: g.source === 'ip' ? g.country : (b.country && b.country !== 'غير محدد' ? b.country : g.country),
+        region: g.source === 'ip' ? g.region : (b.region && b.region !== 'المنطقة العامة' ? b.region : g.region),
         createdAt: b.createdAt || now, updatedAt: now,
       });
       const target = isScriptUrl(b.scriptUrl) || ENV_SCRIPT;
@@ -127,7 +158,7 @@ export default async function handler(req, res) {
     if (r === 'leaderboard') {
       const target = isScriptUrl(q.scriptUrl) || ENV_SCRIPT;
       const list = await remoteList(target);
-      list.sort((a, b) => b.bestScore - a.bestScore || b.totalScore - a.totalScore || b.correctAnswers - a.correctAnswers || new Date(a.createdAt) - new Date(b.createdAt));
+      list.sort((a, b) => b.estimatedIQ - a.estimatedIQ || b.bestScore - a.bestScore || b.totalScore - a.totalScore || b.correctAnswers - a.correctAnswers || new Date(a.createdAt) - new Date(b.createdAt));
       return send(res, 200, { leaderboard: list.map(strip), source: list.length ? 'google_sheet_and_local' : 'local' });
     }
     return send(res, 404, { error: 'المسار غير موجود' });

@@ -329,7 +329,11 @@ export function App() {
         )}
 
         {section === 'math-mind' && (
-          <MathMindView onNavigate={handleRequestNavigation} />
+          <MathMindView
+            player={player}
+            onPlayerUpdate={handlePlayerUpdate}
+            onNavigate={handleRequestNavigation}
+          />
         )}
 
         {section === 'leaderboard' && (

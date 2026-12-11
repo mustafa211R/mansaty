@@ -1,6 +1,6 @@
 /**
  * Google Apps Script — منصة طالب (ميدان الذكاء)
- * انسخ هذا الكود إلى محرر Apps Script المرتبط بجدول Google Sheets ثم انشره كـ Web App
+ * يدعم تسجيل المتسابقين، ألعاب العقل، مؤشر الذكاء التقديري، نمط التفكير، المقالات المقروءة، والأسرار المكتشفة
  */
 
 var SHEET_NAME = 'Players';
@@ -27,14 +27,22 @@ function getOrCreateSheet() {
       'gamesWon',
       'correctAnswers',
       'questionsAnswered',
+      'estimatedIQ',
+      'thinkingStyle',
+      'mindGamesPlayed',
+      'mindGamesWon',
+      'articlesRead',
+      'secretsDiscovered',
       'createdAt',
       'updatedAt',
       'answeredQuestionIds'
     ]);
-  } else if (sheet.getMaxColumns() < 19) {
-    // جداول قديمة: أضف عمود الأسئلة المجابة بدون المساس بالبيانات
-    sheet.insertColumnsAfter(sheet.getMaxColumns(), 19 - sheet.getMaxColumns());
-    sheet.getRange(1, 19).setValue('answeredQuestionIds');
+  } else if (sheet.getMaxColumns() < 25) {
+    // جدول قديم: أضف عمود الأسئلة المجابة دون المساس بالبيانات
+    sheet.insertColumnsAfter(sheet.getMaxColumns(), 25 - sheet.getMaxColumns());
+  }
+  if (sheet.getLastRow() >= 1 && !sheet.getRange(1, 25).getValue()) {
+    sheet.getRange(1, 25).setValue('answeredQuestionIds');
   }
   return sheet;
 }
@@ -64,9 +72,15 @@ function doGet(e) {
       gamesWon: Number(row[13]) || 0,
       correctAnswers: Number(row[14]) || 0,
       questionsAnswered: Number(row[15]) || 0,
-      createdAt: String(row[16] || ''),
-      updatedAt: String(row[17] || ''),
-      answeredQuestionIds: safeParse(row[18])
+      estimatedIQ: Number(row[16]) || 100,
+      thinkingStyle: String(row[17] || 'مستكشف معرفي'),
+      mindGamesPlayed: Number(row[18]) || 0,
+      mindGamesWon: Number(row[19]) || 0,
+      articlesRead: Number(row[20]) || 0,
+      secretsDiscovered: Number(row[21]) || 0,
+      createdAt: String(row[22] || ''),
+      updatedAt: String(row[23] || ''),
+      answeredQuestionIds: safeParseIds(row[24])
     });
   }
 
@@ -78,6 +92,7 @@ function doGet(e) {
   }
 
   players.sort(function (a, b) {
+    if (b.estimatedIQ !== a.estimatedIQ) return b.estimatedIQ - a.estimatedIQ;
     if (b.bestScore !== a.bestScore) return b.bestScore - a.bestScore;
     return b.totalScore - a.totalScore;
   });
@@ -111,6 +126,12 @@ function doPost(e) {
       Number(data.gamesWon) || 0,
       Number(data.correctAnswers) || 0,
       Number(data.questionsAnswered) || 0,
+      Number(data.estimatedIQ) || 100,
+      String(data.thinkingStyle || 'مستكشف معرفي'),
+      Number(data.mindGamesPlayed) || 0,
+      Number(data.mindGamesWon) || 0,
+      Number(data.articlesRead) || 0,
+      Number(data.secretsDiscovered) || 0,
       String(data.createdAt || now),
       String(data.updatedAt || now),
       JSON.stringify(Array.isArray(data.answeredQuestionIds) ? data.answeredQuestionIds : [])
@@ -138,7 +159,7 @@ function doPost(e) {
   }
 }
 
-function safeParse(v) {
+function safeParseIds(v) {
   try {
     var a = JSON.parse(v || '[]');
     return Array.isArray(a) ? a : [];

@@ -1,20 +1,17 @@
 import React, { useState } from 'react';
 import {
+  BookOpen,
+  Brain,
   Check,
+  Compass,
   Copy,
   Globe2,
   GraduationCap,
-  Link2,
+  Lightbulb,
   LogOut,
-  Save,
   User,
 } from 'lucide-react';
 import { getTrackStats } from '../data/questions';
-import {
-  getConfiguredScriptUrl,
-  setConfiguredScriptUrl,
-  syncPlayerProgress,
-} from '../services/playerService';
 import {
   TEACHER_SPECIALIZATIONS,
   getAgeGroupLabel,
@@ -23,6 +20,7 @@ import {
   type TeacherSpecialization,
   type UserRole,
 } from '../types/game';
+import { enrichCognitiveProfile } from '../utils/cognitiveMetrics';
 
 interface ProfileViewProps {
   player: PlayerProfile;
@@ -36,9 +34,6 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   onLogout,
 }) => {
   const [copied, setCopied] = useState(false);
-  const [scriptUrl, setScriptUrl] = useState(() => getConfiguredScriptUrl());
-  const [saveMessage, setSaveMessage] = useState<string | null>(null);
-  const [syncing, setSyncing] = useState(false);
 
   const [editAge, setEditAge] = useState(String(player.age));
   const [editRole, setEditRole] = useState<UserRole>(player.role);
@@ -48,6 +43,38 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   const [profileMsg, setProfileMsg] = useState<string | null>(null);
 
   const track = getTrackStats(player);
+
+  const accuracy =
+    player.questionsAnswered > 0
+      ? Math.round((player.correctAnswers / player.questionsAnswered) * 100)
+      : 0;
+
+  const cognitiveDimensions = [
+    {
+      label: 'الدقة المعرفية في المسابقات',
+      val: `${accuracy}%`,
+      pct: Math.max(10, accuracy),
+      color: '#2563eb',
+    },
+    {
+      label: 'ألعاب العقل والمنطق والهندسة',
+      val: `${player.mindGamesWon} فوز من ${player.mindGamesPlayed}`,
+      pct: Math.max(10, Math.min(100, player.mindGamesWon * 10)),
+      color: '#059669',
+    },
+    {
+      label: 'المقالات والنصائح النفسية المقروءة',
+      val: `${player.articlesRead} مقالة`,
+      pct: Math.max(10, Math.min(100, player.articlesRead * 6)),
+      color: '#ea580c',
+    },
+    {
+      label: 'الأسرار والخدع الذهنية المكتشفة',
+      val: `${player.secretsDiscovered} سر`,
+      pct: Math.max(10, Math.min(100, player.secretsDiscovered * 8)),
+      color: '#c9a227',
+    },
+  ];
 
   const handleCopyId = async () => {
     try {
@@ -67,31 +94,15 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       setProfileMsg('الحد الأدنى للعمر هو 6 سنوات.');
       return;
     }
-    const updated: PlayerProfile = {
+    const updated = enrichCognitiveProfile({
       ...player,
       age: parsedAge,
       role: editRole,
       specialization: editRole === 'teacher' ? editSpec : '',
       updatedAt: new Date().toISOString(),
-    };
+    });
     await onPlayerUpdate(updated);
     setProfileMsg('تم تحديث العمر والتخصص بنجاح وسيتم اختيار الأسئلة وفقاً لهما.');
-  };
-
-  const handleSaveSheetConfig = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSaveMessage(null);
-    setSyncing(true);
-    try {
-      setConfiguredScriptUrl(scriptUrl);
-      const synced = await syncPlayerProgress(player);
-      await onPlayerUpdate(synced);
-      setSaveMessage('تم حفظ رابط Google Apps Script ومزامنة بياناتك بنجاح.');
-    } catch {
-      setSaveMessage('تعذّر إتمام المزامنة، يرجى التأكد من صحة الرابط.');
-    } finally {
-      setSyncing(false);
-    }
   };
 
   return (
@@ -137,7 +148,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               معرّف الدخول الفريد الخاص بك
             </div>
             <p className="text-xs text-white/75">
-              استخدم هذا المعرّف لاستعادة نقاطك وتقدّمك لاحقاً.
+              استخدم هذا المعرّف لاستعادة ملفك الذكي ونقاطك وتقدّمك لاحقاً.
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -158,51 +169,100 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           </div>
         </div>
 
-        {/* Stat Cards */}
+        {/* Intelligent Cognitive Summary Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
           <div className="p-4 rounded-2xl bg-[#f6f3ec]">
-            <div className="text-xs text-[#636369]">رصيد النقاط</div>
-            <div className="text-2xl font-extrabold text-[#a88212] font-mono-num">
-              {player.points}
+            <div className="text-xs text-[#636369] flex items-center gap-1.5">
+              <Brain className="w-3.5 h-3.5 text-[#a88212]" />
+              <span>مؤشر الذكاء (IQ)</span>
+            </div>
+            <div className="text-2xl font-extrabold text-[#0b1f3a] font-mono-num mt-1">
+              {player.estimatedIQ}
             </div>
           </div>
           <div className="p-4 rounded-2xl bg-[#f6f3ec]">
-            <div className="text-xs text-[#636369]">أعلى نتيجة</div>
-            <div className="text-2xl font-extrabold text-[#0b1f3a] font-mono-num">
-              {player.bestScore}
+            <div className="text-xs text-[#636369] flex items-center gap-1.5">
+              <Compass className="w-3.5 h-3.5 text-[#059669]" />
+              <span>ألعاب العقل</span>
+            </div>
+            <div className="text-2xl font-extrabold text-[#0b1f3a] font-mono-num mt-1">
+              {player.mindGamesWon}/{player.mindGamesPlayed}
             </div>
           </div>
           <div className="p-4 rounded-2xl bg-[#f6f3ec]">
-            <div className="text-xs text-[#636369]">مجموع النقاط</div>
-            <div className="text-2xl font-extrabold text-[#0b1f3a] font-mono-num">
-              {player.totalScore}
+            <div className="text-xs text-[#636369] flex items-center gap-1.5">
+              <BookOpen className="w-3.5 h-3.5 text-[#2563eb]" />
+              <span>المقالات المقروءة</span>
+            </div>
+            <div className="text-2xl font-extrabold text-[#0b1f3a] font-mono-num mt-1">
+              {player.articlesRead}
             </div>
           </div>
           <div className="p-4 rounded-2xl bg-[#f6f3ec]">
-            <div className="text-xs text-[#636369]">نسبة التقدّم</div>
-            <div className="text-2xl font-extrabold text-[#0b1f3a] font-mono-num">
-              {player.progress}%
+            <div className="text-xs text-[#636369] flex items-center gap-1.5">
+              <Lightbulb className="w-3.5 h-3.5 text-[#7c3aed]" />
+              <span>الأسرار المكتشفة</span>
+            </div>
+            <div className="text-2xl font-extrabold text-[#a88212] font-mono-num mt-1">
+              {player.secretsDiscovered}
             </div>
           </div>
         </div>
 
-        {/* Track Progress Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
-          <div className="p-4 rounded-2xl border border-[#0b1f3a]/10 flex items-center justify-between">
-            <span className="text-[#636369]">مسار الأسئلة المنجز</span>
-            <strong className="font-mono-num text-[#0b1f3a]">
+        {/* Cognitive Strength Chart Card */}
+        <div className="p-5 rounded-2xl border border-[#0b1f3a]/10 bg-[#f6f3ec]/40 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm sm:text-base font-extrabold text-[#0b1f3a]">
+              الملف المعرفي الذكي ونمط التفكير
+            </h2>
+            <span className="text-xs font-extrabold text-[#a88212]">
+              النمط السائد: {player.thinkingStyle}
+            </span>
+          </div>
+
+          <div className="space-y-3">
+            {cognitiveDimensions.map((dim) => (
+              <div key={dim.label} className="space-y-1">
+                <div className="flex justify-between text-xs">
+                  <span className="text-[#1d1d1f] font-semibold">{dim.label}</span>
+                  <span className="font-mono-num font-bold text-[#0b1f3a]">{dim.val}</span>
+                </div>
+                <div className="h-2.5 rounded-full bg-white border border-[#0b1f3a]/10 overflow-hidden">
+                  <div
+                    className="h-full rounded-full transition-all duration-500"
+                    style={{ width: `${dim.pct}%`, backgroundColor: dim.color }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Points & Track Progress Cards */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
+          <div className="p-3.5 rounded-2xl border border-[#0b1f3a]/10">
+            <span className="text-xs text-[#636369] block">رصيد النقاط</span>
+            <strong className="font-mono-num text-lg text-[#a88212]">
+              {player.points}
+            </strong>
+          </div>
+          <div className="p-3.5 rounded-2xl border border-[#0b1f3a]/10">
+            <span className="text-xs text-[#636369] block">أعلى جولة</span>
+            <strong className="font-mono-num text-lg text-[#0b1f3a]">
+              {player.bestScore}
+            </strong>
+          </div>
+          <div className="p-3.5 rounded-2xl border border-[#0b1f3a]/10">
+            <span className="text-xs text-[#636369] block">مسار الأسئلة</span>
+            <strong className="font-mono-num text-sm text-[#0b1f3a]">
               {track.completedInTrack} / {track.totalEligible}
             </strong>
           </div>
-          <div className="p-4 rounded-2xl border border-[#0b1f3a]/10 flex items-center justify-between">
-            <span className="text-[#636369]">مرات الفوز (10/10)</span>
-            <strong className="font-mono-num text-[#0b1f3a]">
-              {player.gamesWon} / {player.gamesPlayed}
+          <div className="p-3.5 rounded-2xl border border-[#0b1f3a]/10">
+            <span className="text-xs text-[#636369] block">الفئة العمرية</span>
+            <strong className="text-xs text-[#0b1f3a]">
+              {getAgeGroupLabel(player.age)}
             </strong>
-          </div>
-          <div className="p-4 rounded-2xl border border-[#0b1f3a]/10 flex items-center justify-between">
-            <span className="text-[#636369]">الفئة العمرية</span>
-            <strong className="text-xs text-[#0b1f3a]">{getAgeGroupLabel(player.age)}</strong>
           </div>
         </div>
       </section>
@@ -279,42 +339,6 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
         {profileMsg && (
           <p className="text-xs sm:text-sm font-semibold text-[#0b1f3a]">{profileMsg}</p>
-        )}
-      </section>
-
-      {/* Google Apps Script Connector Card */}
-      <section className="bg-white rounded-3xl border border-[#0b1f3a]/10 p-5 sm:p-8 shadow-sm space-y-4">
-        <div className="flex items-center gap-2.5">
-          <Link2 className="w-5 h-5 text-[#a88212]" />
-          <h2 className="text-lg font-extrabold text-[#0b1f3a]">
-            ربط جدول Google Sheet عبر Google Apps Script
-          </h2>
-        </div>
-        <p className="text-xs sm:text-sm text-[#636369] leading-relaxed">
-          تُحفظ البيانات تلقائياً في المتصفح وفي الخادم الداخلي. ولربطها مباشرة بجدول Google Sheet، الصق رابط الويب (<span dir="ltr" className="font-mono-num">/exec</span>) هنا واضغط حفظ ومزامنة.
-        </p>
-
-        <form onSubmit={handleSaveSheetConfig} className="flex flex-col sm:flex-row gap-3">
-          <input
-            type="url"
-            dir="ltr"
-            value={scriptUrl}
-            onChange={(e) => setScriptUrl(e.target.value)}
-            placeholder="https://script.google.com/macros/s/.../exec"
-            className="flex-1 min-h-[46px] px-4 py-2 rounded-2xl border border-[#0b1f3a]/20 bg-[#f6f3ec]/50 font-mono-num text-xs sm:text-sm text-[#1d1d1f] focus:outline-none focus:border-[#c9a227]"
-          />
-          <button
-            type="submit"
-            disabled={syncing}
-            className="min-h-[46px] px-6 py-2 rounded-2xl bg-[#0b1f3a] hover:bg-[#132f55] text-white text-sm font-bold inline-flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-60"
-          >
-            <Save className="w-4 h-4 text-[#c9a227]" />
-            <span>{syncing ? 'جارٍ المزامنة...' : 'حفظ ومزامنة'}</span>
-          </button>
-        </form>
-
-        {saveMessage && (
-          <p className="text-xs sm:text-sm font-semibold text-emerald-700">{saveMessage}</p>
         )}
       </section>
     </div>

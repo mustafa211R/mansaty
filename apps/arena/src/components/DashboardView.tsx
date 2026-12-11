@@ -136,39 +136,40 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </article>
 
           {/* Part 2 Card */}
-          <article className="lg:col-span-5 bg-white rounded-3xl border border-[#0b1f3a]/10 p-5 sm:p-7 shadow-sm flex flex-col justify-between gap-5">
+          <article className="lg:col-span-5 bg-white rounded-3xl border border-[#0b1f3a]/15 p-5 sm:p-7 shadow-sm flex flex-col justify-between gap-5">
             <div className="space-y-4">
               <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-[#f6f3ec] text-[#0b1f3a] border border-[#0b1f3a]/10 flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-2xl bg-[#0b1f3a] text-[#c9a227] flex items-center justify-center shrink-0">
                   <Calculator className="w-6 h-6" />
                 </div>
                 <div>
-                  <p className="text-xs text-[#636369] font-bold">
-                    الجزء الثاني · قريباً
+                  <p className="text-xs text-[#a88212] font-bold">
+                    الجزء الثاني · الساحة الذهنية (3 بطاقات)
                   </p>
                   <h3 className="text-lg sm:text-xl font-extrabold text-[#0b1f3a]">
-                    العقل الرياضي
+                    ألعاب العقل، النصائح، ومسرح الأفكار
                   </h3>
                 </div>
               </div>
 
               <p className="text-xs sm:text-sm text-[#636369] leading-relaxed">
-                مسار متخصص للحساب الذهني السريع والمتسلسلات المنطقية والاستدلال الهندسي، يُطلق في المرحلة القادمة.
+                بوابة منظمة تضم تحدي ألعاب العقل بأسلوب «من سيربح المليون» وأكثر من 10,800 لغز، وبنك نصائح من 21,600+ سرّ، ومسرح خدع وأوهام بصرية يتكامل مع مؤشر IQ ولوحة الصدارة.
               </p>
 
               <div className="space-y-2 text-xs text-[#1d1d1f]">
-                <div className="p-2.5 rounded-xl bg-[#f6f3ec]">01. تحديات السرعة الحسابية</div>
-                <div className="p-2.5 rounded-xl bg-[#f6f3ec]">02. استنتاج الأنماط والمتتاليات</div>
-                <div className="p-2.5 rounded-xl bg-[#f6f3ec]">03. الألغاز الهندسية والمنطقية</div>
+                <div className="p-2.5 rounded-xl bg-[#f6f3ec]">01. بطاقة ألعاب العقل (10 مراحل بنظام المليون + 10,800 لغز)</div>
+                <div className="p-2.5 rounded-xl bg-[#f6f3ec]">02. بطاقة بنك النصائح والمقالات (21,600+ سر ومقالة)</div>
+                <div className="p-2.5 rounded-xl bg-[#f6f3ec]">03. بطاقة مسرح الأفكار (خدع وأوهام ناشيونال جيوغرافيك)</div>
               </div>
             </div>
 
             <button
               type="button"
               onClick={() => onNavigate('math-mind')}
-              className="w-full min-h-[48px] px-5 py-2.5 rounded-2xl border-2 border-[#0b1f3a]/15 text-[#0b1f3a] hover:border-[#c9a227] font-bold text-sm transition-colors"
+              className="w-full min-h-[48px] px-5 py-2.5 rounded-2xl bg-[#0b1f3a] hover:bg-[#132f55] text-white font-bold text-sm transition-colors inline-flex items-center justify-center gap-2"
             >
-              استعراض تفاصيل القسم
+              <span>ادخل الساحة الذهنية</span>
+              <ArrowLeft className="w-4 h-4 text-[#c9a227]" />
             </button>
           </article>
         </div>

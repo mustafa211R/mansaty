@@ -68,6 +68,15 @@ function normalizeClientPlayer(raw: Partial<PlayerProfile>): PlayerProfile {
     answeredQuestionIds: Array.isArray(raw.answeredQuestionIds)
       ? raw.answeredQuestionIds.map((n) => Number(n)).filter((n) => Number.isFinite(n))
       : [],
+    estimatedIQ: Math.max(90, Math.min(165, Number(raw.estimatedIQ) || 96)),
+    thinkingStyle:
+      typeof raw.thinkingStyle === 'string' && raw.thinkingStyle.trim()
+        ? raw.thinkingStyle.trim()
+        : 'مستكشف معرفي',
+    mindGamesPlayed: Math.max(0, Number(raw.mindGamesPlayed) || 0),
+    mindGamesWon: Math.max(0, Number(raw.mindGamesWon) || 0),
+    articlesRead: Math.max(0, Number(raw.articlesRead) || 0),
+    secretsDiscovered: Math.max(0, Number(raw.secretsDiscovered) || 0),
     createdAt: raw.createdAt || new Date().toISOString(),
     updatedAt: raw.updatedAt || new Date().toISOString(),
   };
@@ -266,6 +275,12 @@ export async function registerNewPlayer(
     correctAnswers: 0,
     questionsAnswered: 0,
     answeredQuestionIds: [],
+    estimatedIQ: 96,
+    thinkingStyle: 'مستكشف معرفي',
+    mindGamesPlayed: 0,
+    mindGamesWon: 0,
+    articlesRead: 0,
+    secretsDiscovered: 0,
     createdAt: now,
     updatedAt: now,
   });
