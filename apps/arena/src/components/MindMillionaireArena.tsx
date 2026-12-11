@@ -56,7 +56,6 @@ type StagePhase = 'ready' | 'playing' | 'won' | 'lost';
 type AnswerState = 'idle' | 'locked' | 'correct' | 'wrong';
 
 const OPTION_LETTERS = ['أ', 'ب', 'ج', 'د'] as const;
-const STAGE_TIME_LIMITS = [35, 35, 40, 40, 45, 45, 50, 50, 60, 60] as const;
 
 function buildMillionaireMindDeck(): MindGameItem[] {
   const perDomain = TOTAL_MIND_GAMES / 6; // 1800
@@ -90,7 +89,6 @@ export const MindMillionaireArena: React.FC<MindMillionaireArenaProps> = ({
   const [phase, setPhase] = useState<StagePhase>('ready');
   const [deck, setDeck] = useState<MindGameItem[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [timeLeft, setTimeLeft] = useState(35);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [answerState, setAnswerState] = useState<AnswerState>('idle');
   const [eliminatedOptions, setEliminatedOptions] = useState<number[]>([]);
@@ -126,41 +124,11 @@ export const MindMillionaireArena: React.FC<MindMillionaireArenaProps> = ({
   const currentQuestion = deck[currentIndex] || null;
   const isLifelineLocked = currentIndex >= 8;
 
-  // Countdown Timer during active question
-  useEffect(() => {
-    if (mode !== 'millionaire' || phase !== 'playing' || answerState !== 'idle') {
-      return;
-    }
-
-    const interval = window.setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          window.clearInterval(interval);
-          if (soundEnabled) playWrongSound();
-          setPhase('lost');
-          const latest = playerRef.current;
-          const next = enrichCognitiveProfile({
-            ...latest,
-            mindGamesPlayed: latest.mindGamesPlayed + 1,
-            bestScore: Math.max(latest.bestScore, roundScore),
-            updatedAt: new Date().toISOString(),
-          });
-          void onPlayerUpdate(next);
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => window.clearInterval(interval);
-  }, [mode, phase, answerState, soundEnabled, roundScore, onPlayerUpdate]);
-
   const startRound = () => {
     clearTimers();
     const newDeck = buildMillionaireMindDeck();
     setDeck(newDeck);
     setCurrentIndex(0);
-    setTimeLeft(STAGE_TIME_LIMITS[0]);
     setSelectedOption(null);
     setAnswerState('idle');
     setEliminatedOptions([]);
@@ -250,7 +218,6 @@ export const MindMillionaireArena: React.FC<MindMillionaireArenaProps> = ({
     }
     const nextIdx = currentIndex + 1;
     setCurrentIndex(nextIdx);
-    setTimeLeft(STAGE_TIME_LIMITS[nextIdx] || 50);
     setSelectedOption(null);
     setAnswerState('idle');
     setEliminatedOptions([]);
@@ -325,10 +292,6 @@ export const MindMillionaireArena: React.FC<MindMillionaireArenaProps> = ({
       void onPlayerUpdate(updated);
     }
   };
-
-  const totalSec = STAGE_TIME_LIMITS[currentIndex] || 40;
-  const timePct = Math.max(0, Math.min(100, (timeLeft / totalSec) * 100));
-  const isCritical = timeLeft <= 8;
 
   return (
     <div className="space-y-4">
@@ -503,27 +466,8 @@ export const MindMillionaireArena: React.FC<MindMillionaireArenaProps> = ({
                     +{QUESTION_POINTS_LADDER[currentIndex] || 10} نقاط
                   </span>
                 </div>
-                <div className="w-full max-w-xs h-1.5 rounded-full bg-white/15 overflow-hidden">
-                  <div
-                    className={`h-full transition-all duration-500 ${
-                      isCritical ? 'bg-red-500' : 'bg-[#c9a227]'
-                    }`}
-                    style={{ width: `${timePct}%` }}
-                  />
-                </div>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
-                <span
-                  className={`font-mono-num font-extrabold text-base px-3 py-1.5 rounded-xl border ${
-                    isCritical
-                      ? 'bg-red-500/20 border-red-400 text-red-300'
-                      : 'bg-white/10 border-[#c9a227]/40 text-white'
-                  }`}
-                >
-                  {timeLeft}ث
-                </span>
-              </div>
             </div>
 
             {/* Mobile Collapsible Ladder */}
