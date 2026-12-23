@@ -5,182 +5,249 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0b1f3a">
   <title>استوديو الرياضيات | منصة طالب</title>
-  <meta name="description" content="بوابة استوديو الرياضيات: الوصول إلى النسخة الإلكترونية وتطبيق Android ونظام Windows والدليل.">
+  <meta name="description" content="بوابة استوديو الرياضيات: الوصول إلى النسخة الإلكترونية وتطبيق Android ونظام Windows ودليل PDF.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
   <style>
     :root {
       --navy: #0b1f3a;
       --navy-2: #16365e;
       --gold: #c9a227;
+      --gold-bright: #f0cd59;
       --gold-dark: #98750d;
       --cream: #f6f3ec;
       --card: #fff;
       --tx: #1d1d1f;
-      --tx2: #70717a;
-      --line: rgba(11,31,58,.09);
-      --green: #239b59;
-      --shadow: 0 8px 26px rgba(11,31,58,.07);
+      --tx2: #5d6270;
+      --line: rgba(11,31,58,.085);
+      --android: #25a25a;
+      --windows: #0078d4;
+      --pdf: #b91c1c;
+      --shadow: 0 10px 30px -10px rgba(11,31,58,.09);
+      --ease-spring: cubic-bezier(.22,1,.36,1);
+      --ease-expo: cubic-bezier(.16,1,.3,1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html { min-height: 100%; background: var(--cream); }
+    html { min-height: 100%; background: var(--cream); scroll-behavior: smooth; }
     body {
-      min-height: 100vh;
-      min-height: 100dvh;
-      color: var(--tx);
-      background: var(--cream);
-      font-family: -apple-system, BlinkMacSystemFont, 'Noto Kufi Arabic', 'Segoe UI', Arial, sans-serif;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      min-height: 100dvh; color: var(--tx);
+      font-family: 'Noto Kufi Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(201,162,39,.065) 0%, transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(11,31,58,.045) 0%, transparent 42%),
+        linear-gradient(rgba(11,31,58,.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(11,31,58,.022) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
     }
     a { color: inherit; text-decoration: none; }
     .topbar {
-      position: sticky; top: 0; z-index: 5;
-      background: rgba(11,31,58,.97); color: #fff;
-      border-bottom: 2px solid rgba(201,162,39,.58);
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11,31,58,.94); color: #fff;
+      border-bottom: 1.5px solid rgba(201,162,39,.52);
       padding-top: env(safe-area-inset-top);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      animation: topbarDrop .6s var(--ease-expo) both;
     }
     .topbar-in {
-      width: min(100% - 30px, 900px); min-height: 60px; margin: auto;
+      width: min(100% - 28px, 960px); min-height: 60px; margin: auto;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 800; white-space: nowrap; }
     .brand-mark {
-      width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
-      color: var(--navy); background: var(--gold); font: 700 27px/1 Georgia,serif;
-      box-shadow: 0 4px 13px rgba(201,162,39,.2);
+      width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; flex: 0 0 auto;
+      color: var(--navy); background: linear-gradient(135deg,#e5c24f,#c9a227);
+      font: 700 24px/1 'Playfair Display', Georgia, serif;
+      box-shadow: 0 5px 15px rgba(201,162,39,.25);
     }
     .back-link {
-      display: inline-flex; align-items: center; gap: 7px; min-height: 40px;
-      padding: 0 13px; border-radius: 999px; background: rgba(255,255,255,.1);
-      color: #fff; font-size: 11.5px; font-weight: 700;
-      transition: background .2s ease, transform .2s ease;
+      display: inline-flex; align-items: center; gap: 6px; min-height: 38px;
+      padding: 0 12px; border-radius: 10px; background: rgba(255,255,255,.1);
+      color: #fff; font-size: 11.5px; font-weight: 700; white-space: nowrap; flex: 0 0 auto;
+      transition: background .2s ease, transform .2s var(--ease-spring);
     }
-    .back-link:hover { background: rgba(255,255,255,.17); }
-    .back-link:active { transform: scale(.96); }
-    .back-link svg { width: 17px; height: 17px; stroke: var(--gold); fill: none; stroke-width: 2.2; }
+    .back-link:hover { background: rgba(255,255,255,.18); transform: translateY(-1px); }
+    .back-link svg { width: 15px; height: 15px; stroke: var(--gold-bright); fill: none; stroke-width: 2.2; }
 
     .hero {
       position: relative; isolation: isolate; overflow: hidden;
-      padding: 34px 16px 38px; text-align: center; color: #fff;
-      background: radial-gradient(ellipse at 50% -15%, rgba(201,162,39,.24), transparent 56%), linear-gradient(135deg,var(--navy),var(--navy-2));
+      padding: 46px 16px 50px; text-align: center; color: #fff;
+      background:
+        radial-gradient(ellipse 75% 85% at 50% -20%, rgba(201,162,39,.28), transparent 62%),
+        radial-gradient(ellipse 55% 60% at 85% 110%, rgba(45,110,178,.22), transparent 60%),
+        linear-gradient(145deg,#08182e 0%,#0b1f3a 48%,#16365e 100%);
     }
-    .hero::before, .hero::after {
-      content: ''; position: absolute; z-index: -1; border: 1px solid rgba(255,255,255,.07);
-      border-radius: 50%; pointer-events: none;
+    .hero-grid {
+      position: absolute; inset: 0; z-index: -2; pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px), linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 70% 80% at 50% 45%,#000 15%,transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 45%,#000 15%,transparent 78%);
     }
-    .hero::before { width: 240px; height: 240px; top: -170px; right: -65px; }
-    .hero::after { width: 300px; height: 300px; bottom: -250px; left: -90px; }
-    .hero-symbol {
-      width: 66px; height: 66px; margin: 0 auto 13px; display: grid; place-items: center;
-      border: 1px solid rgba(201,162,39,.58); border-radius: 20px;
-      background: rgba(201,162,39,.13); color: #f0cd59; font: 700 45px/1 Georgia,serif;
-      box-shadow: 0 10px 30px rgba(0,0,0,.15);
-      animation: symbolFloat 4s ease-in-out infinite;
+    .hero-ring {
+      position: absolute; left: 50%; top: 50%; z-index: -1; border-radius: 50%;
+      border: 1px dashed rgba(240,205,89,.16); pointer-events: none;
     }
-    .hero h1 { font-size: clamp(21px,4.5vw,28px); font-weight: 800; margin-bottom: 5px; animation: fadeUp .65s both; }
-    .hero p { color: rgba(255,255,255,.78); font-size: 12px; animation: fadeUp .7s .08s both; }
+    .hero-ring.r1 { width: 340px; height: 340px; animation: slowSpin 38s linear infinite; }
+    .hero-ring.r2 { width: 230px; height: 230px; border-style: solid; border-color: rgba(255,255,255,.08); animation: slowSpinRev 28s linear infinite; }
 
-    main { width: min(100% - 30px, 900px); margin: 0 auto; padding: 26px 0 40px; }
+    /* Emanating equations, integrals & numbers behind ∑ */
+    .hero-crest-wrap { position: relative; display: inline-block; margin-bottom: 16px; z-index: 2; animation: crestEntrance .85s var(--ease-spring) both; }
+    .sum-emitter { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+    .sum-aura {
+      position: absolute; left: 0; top: 0; width: 200px; height: 200px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(240,205,89,.28) 0%, rgba(201,162,39,.08) 46%, transparent 72%);
+      animation: coreAuraPulse 4.2s ease-in-out infinite;
+    }
+    .sum-burst-item {
+      position: absolute; left: 0; top: 0; white-space: nowrap; direction: ltr;
+      font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 14px;
+      color: rgba(240,205,89,.82); opacity: 0; transform: translate(-50%,-50%) scale(.28);
+      text-shadow: 0 2px 12px rgba(240,205,89,.22);
+      animation: mathBurst var(--d,7.8s) cubic-bezier(.22,.8,.32,1) var(--dl,0s) infinite;
+    }
+    .sum-burst-item.light { color: rgba(255,255,255,.78); }
+    .sum-burst-item.blue { color: rgba(185,217,247,.8); }
+
+    .hero-symbol {
+      position: relative; z-index: 2; width: 74px; height: 74px; margin: 0 auto; display: grid; place-items: center;
+      border-radius: 22px; background: rgba(13,36,68,.86); backdrop-filter: blur(6px);
+      border: 1px solid rgba(201,162,39,.55); color: var(--gold-bright);
+      font: 700 48px/1 'Playfair Display', Georgia, serif;
+      box-shadow: 0 14px 36px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.16);
+      animation: crestFloat 5.2s ease-in-out .85s infinite;
+    }
+    .hero-symbol::after {
+      content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+      background: conic-gradient(from 0deg,transparent 0%,rgba(240,205,89,.85) 14%,transparent 28%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      animation: crestOrbit 5s linear infinite;
+    }
+    .hero h1 { position: relative; z-index: 2; font-size: clamp(22px,5vw,34px); font-weight: 800; margin-bottom: 6px; animation: fadeUp .72s var(--ease-spring) .14s both; }
+    .hero p { position: relative; z-index: 2; color: rgba(255,255,255,.85); font-size: 13px; animation: fadeUp .72s var(--ease-spring) .24s both; }
+    .hero-line { width: 64px; height: 2px; margin: 14px auto 0; border-radius: 2px; background: linear-gradient(90deg,transparent,var(--gold-bright),transparent); animation: expandLine .8s var(--ease-expo) .32s both; }
+
+    main { width: min(100% - 24px, 960px); margin: 0 auto; padding: 28px 0 42px; }
     .section-head {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 14px; padding: 0 2px; animation: fadeUp .55s .12s both;
+      display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px;
+      margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(11,31,58,.08);
+      animation: fadeUp .65s var(--ease-spring) .28s both;
     }
-    .section-head h2 { color: var(--navy); font-size: 15px; font-weight: 800; }
-    .section-count {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-width: 68px; padding: 4px 10px; border-radius: 999px;
-      color: var(--gold-dark); background: rgba(201,162,39,.13);
-      font-size: 10.5px; font-weight: 800;
-    }
-    .cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+    .section-head h2 { color: var(--navy); font-size: 16px; font-weight: 800; }
+    .section-meta { color: var(--tx2); font-size: 12px; font-weight: 500; }
+
+    .cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
     .card {
       --card-accent: var(--gold-dark);
-      position: relative; isolation: isolate; overflow: hidden;
-      min-width: 0; min-height: 158px; padding: 19px 18px;
-      border-radius: 19px; display: flex; flex-direction: column; align-items: flex-start;
-      justify-content: space-between; gap: 15px;
-      background: var(--card); border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-      animation: fadeUp .62s both;
-      transition: transform .24s cubic-bezier(.2,.8,.2,1), box-shadow .24s ease, border-color .24s ease;
+      --card-glow: rgba(201,162,39,.14);
+      position: relative; isolation: isolate; overflow: hidden; cursor: pointer;
+      min-width: 0; min-height: 182px; padding: 22px; border-radius: 20px; text-align: right;
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 16px;
+      background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
+      font-family: inherit;
+      opacity: 0; animation: cardReveal .78s var(--ease-spring) forwards;
+      transition: transform .32s var(--ease-spring), box-shadow .32s var(--ease-spring), border-color .26s ease;
     }
-    .card:nth-child(1) { animation-delay: .18s; }
-    .card:nth-child(2) { animation-delay: .27s; }
-    .card:nth-child(3) { animation-delay: .36s; }
-    .card:nth-child(4) { animation-delay: .45s; }
+    .card:nth-child(1) { animation-delay: .32s; --card-accent: var(--gold-dark); --card-glow: rgba(201,162,39,.16); background: linear-gradient(145deg,#fff 20%,#fdf9ee 100%); border-color: rgba(201,162,39,.28); }
+    .card:nth-child(2) { animation-delay: .42s; --card-accent: var(--android); --card-glow: rgba(37,162,90,.15); background: linear-gradient(145deg,#fff 20%,#f1fcf5 100%); border-color: rgba(37,162,90,.24); }
+    .card:nth-child(3) { animation-delay: .52s; --card-accent: var(--windows); --card-glow: rgba(0,120,212,.14); background: linear-gradient(145deg,#fff 20%,#f1f8ff 100%); border-color: rgba(0,120,212,.22); }
+    .card:nth-child(4) { animation-delay: .62s; --card-accent: var(--pdf); --card-glow: rgba(220,38,38,.12); background: linear-gradient(145deg,#fff 20%,#fdf3f2 100%); border-color: rgba(220,38,38,.2); }
+    .card::before {
+      content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(280px circle at var(--spot-x,50%) var(--spot-y,50%), var(--card-glow), transparent 68%);
+      transition: opacity .3s ease;
+    }
+    .card:hover::before { opacity: 1; }
     .card::after {
-      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-      background: linear-gradient(125deg, transparent 25%, rgba(255,255,255,.55) 48%, transparent 68%);
-      transform: translateX(130%); transition: transform .7s ease;
+      content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background: linear-gradient(115deg,transparent 24%,rgba(255,255,255,.62) 48%,transparent 66%);
+      transform: translateX(135%); transition: transform .75s var(--ease-expo);
     }
-    .card:hover { transform: translateY(-5px); box-shadow: 0 15px 32px rgba(11,31,58,.12); border-color: rgba(201,162,39,.42); }
-    .card:hover::after { transform: translateX(-130%); }
-    .card:active { transform: scale(.98); }
-    a.card:focus-visible { outline: 3px solid rgba(201,162,39,.75); outline-offset: 3px; }
-    .card.project { --card-accent: var(--gold-dark); background: linear-gradient(145deg,#fff 10%,#fcf8ed 100%); border-color: rgba(201,162,39,.32); }
-    .card.android-card { --card-accent: var(--green); background: linear-gradient(145deg,#fff 10%,#f2fff7 100%); border-color: rgba(35,155,89,.24); }
-    .card.windows-card { --card-accent: #3974a8; }
-    .card.guide-card { --card-accent: #a87925; }
-    .card-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 10px; }
+    .card:hover::after { transform: translateX(-135%); }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 20px 38px -12px rgba(11,31,58,.14); }
+    .card:active { transform: translateY(-2px) scale(.985); }
+    .card > * { position: relative; z-index: 1; }
     .card-icon {
-      width: 49px; height: 49px; border-radius: 15px; display: grid; place-items: center;
-      flex: 0 0 auto; color: var(--card-accent); background: color-mix(in srgb, var(--card-accent) 12%, white);
-      transition: transform .25s ease;
+      width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; flex: 0 0 auto;
+      background: #fff; border: 1px solid rgba(11,31,58,.08); box-shadow: 0 6px 16px -6px rgba(11,31,58,.12);
+      transition: transform .36s var(--ease-spring);
     }
-    .card:hover .card-icon { transform: translateY(-2px) rotate(-4deg); }
-    .card-icon svg { width: 25px; height: 25px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-    .card-copy { min-width: 0; width: 100%; }
-    .card-title { color: var(--navy); font-size: 14px; font-weight: 800; line-height: 1.6; overflow-wrap: anywhere; }
-    .card-cta {
-      display: inline-flex; align-items: center; gap: 6px;
-      color: var(--card-accent); font-size: 11px; font-weight: 800;
+    .card:hover .card-icon { transform: translateY(-3px) scale(1.06); }
+    .card-icon svg { width: 32px; height: 32px; }
+    .card-copy { flex: 1; min-width: 0; width: 100%; }
+    .card-title { color: var(--navy); font-size: 16px; font-weight: 800; line-height: 1.5; }
+    .card-desc { color: var(--tx2); font-size: 12.5px; margin-top: 3px; line-height: 1.55; }
+    .card-cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; color: var(--card-accent); font-size: 12.5px; font-weight: 800; }
+    .card-cta svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.3; transition: transform .26s var(--ease-spring); flex: 0 0 auto; }
+    .card:hover .cta-out { transform: translate(-2px,-2px); }
+    .card:hover .cta-down { transform: translateY(2.5px); }
+    .card:hover .cta-left { transform: translateX(-3px); }
+
+    /* Real Icon Micro-Animations */
+    .icon-web-arrow { transition: transform .32s var(--ease-spring); }
+    .card:hover .icon-web-arrow { transform: translate(2px,-2px); }
+    .icon-android-head { transform-box: fill-box; transform-origin: center bottom; }
+    .card:hover .icon-android-head { animation: androidHeadTilt .72s var(--ease-spring); }
+    .icon-android-arm-left, .icon-android-arm-right { transform-box: fill-box; transform-origin: center top; transition: transform .32s var(--ease-spring); }
+    .card:hover .icon-android-arm-left { transform: rotate(10deg); }
+    .card:hover .icon-android-arm-right { transform: rotate(-10deg); }
+    .win-pane { transform-box: fill-box; transform-origin: center; }
+    .card:hover .win-pane-1 { animation: winPanePop .45s var(--ease-spring) 0s; }
+    .card:hover .win-pane-2 { animation: winPanePop .45s var(--ease-spring) .06s; }
+    .card:hover .win-pane-3 { animation: winPanePop .45s var(--ease-spring) .12s; }
+    .card:hover .win-pane-4 { animation: winPanePop .45s var(--ease-spring) .18s; }
+    .icon-pdf-badge { transform-box: fill-box; transform-origin: center; }
+    .card:hover .icon-pdf-badge { animation: pdfBadgePop .55s var(--ease-spring); }
+
+    .footer { text-align: center; color: var(--tx2); font-size: 12px; padding: 8px 16px calc(28px + env(safe-area-inset-bottom)); animation: fadeUp .65s var(--ease-spring) .72s both; }
+
+    @keyframes topbarDrop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes crestEntrance { from { opacity: 0; transform: scale(.76) translateY(14px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes crestFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes crestOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes slowSpin { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+    @keyframes slowSpinRev { from { transform: translate(-50%,-50%) rotate(360deg); } to { transform: translate(-50%,-50%) rotate(0deg); } }
+    @keyframes expandLine { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes cardReveal { from { opacity: 0; transform: translateY(24px) scale(.975); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes coreAuraPulse { 0%,100% { opacity: .42; transform: translate(-50%,-50%) scale(.92); } 50% { opacity: .78; transform: translate(-50%,-50%) scale(1.12); } }
+    @keyframes mathBurst {
+      0% { opacity: 0; transform: translate(-50%,-50%) scale(.28) rotate(0deg); }
+      16% { opacity: .72; transform: translate(calc(-50% + var(--bx)*.34),calc(-50% + var(--by)*.34)) scale(.92) rotate(calc(var(--br,0deg)*.35)); }
+      58% { opacity: .56; transform: translate(calc(-50% + var(--bx)*.78),calc(-50% + var(--by)*.78)) scale(1.06) rotate(calc(var(--br,0deg)*.75)); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--bx)),calc(-50% + var(--by))) scale(1.16) rotate(var(--br,0deg)); }
     }
-    .card-cta svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+    @keyframes androidHeadTilt { 0% { transform: rotate(0); } 25% { transform: rotate(-9deg) translateY(-1.5px); } 55% { transform: rotate(6deg) translateY(-1px); } 80% { transform: rotate(-2deg); } 100% { transform: rotate(0); } }
+    @keyframes winPanePop { 0% { transform: scale(1); } 45% { transform: scale(.84); opacity: .78; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes pdfBadgePop { 0% { transform: scale(1); } 40% { transform: scale(1.1) translateX(-1.5px); } 100% { transform: scale(1); } }
 
-    .footer { text-align: center; color: var(--tx2); font-size: 11px; padding: 0 14px calc(22px + env(safe-area-inset-bottom)); }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(17px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes symbolFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-
-    @media (max-width: 560px) {
-      .topbar-in { width: calc(100% - 24px); min-height: 56px; }
-      .brand { font-size: 12.5px; gap: 8px; }
-      .brand-mark { width: 35px; height: 35px; font-size: 25px; border-radius: 11px; }
-      .back-link { min-height: 38px; padding: 0 10px; font-size: 10.5px; }
-      .hero { padding: 25px 14px 28px; }
-      .hero-symbol { width: 58px; height: 58px; border-radius: 17px; font-size: 40px; }
-      main { width: calc(100% - 26px); padding: 22px 0 30px; }
-      .cards { grid-template-columns: 1fr; gap: 11px; }
+    @media (max-width: 600px) {
+      .hero { padding: 36px 14px 40px; }
+      .hero-ring.r1 { width: 250px; height: 250px; }
+      .hero-ring.r2 { width: 175px; height: 175px; }
+      .hero-symbol { width: 64px; height: 64px; font-size: 42px; border-radius: 18px; }
+      .sum-burst-item { font-size: 11px; --scale-m: .6; }
+      main { padding: 22px 0 34px; }
+      .cards { grid-template-columns: 1fr; gap: 12px; }
       .card {
-        min-height: 91px; padding: 14px 15px; flex-direction: row;
-        align-items: center; justify-content: flex-start; gap: 13px; border-radius: 16px;
+        min-height: 100px; padding: 15px 14px;
+        flex-direction: row; align-items: center; justify-content: flex-start;
+        gap: 13px; border-radius: 17px;
       }
-      .card-top { width: auto; flex: 0 0 auto; }
-      .card-icon { width: 48px; height: 48px; border-radius: 14px; }
-      .card-copy { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-      .card-title { font-size: 13px; line-height: 1.55; }
-      .card-cta { flex: 0 0 auto; font-size: 10px; white-space: nowrap; }
-      .card-cta svg { width: 14px; height: 14px; }
-      .card.project .card-copy, .card.android-card .card-copy { display: block; }
-      .card.project .card-cta, .card.android-card .card-cta { margin-top: 3px; }
-    }
-    @media (max-width: 360px) {
-      .card { padding: 12px; gap: 10px; }
-      .card-icon { width: 43px; height: 43px; }
-      .card-title { font-size: 12px; }
-      .card-copy { gap: 5px; }
-      .card-cta { font-size: 9.5px; }
-      .back-link span { max-width: 76px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    }
-    @media (min-width: 561px) and (max-width: 760px) {
-      .card { min-height: 146px; }
+      .card-icon { width: 50px; height: 50px; border-radius: 14px; flex: 0 0 auto; }
+      .card-icon svg { width: 28px; height: 28px; }
+      .card-copy { flex: 1 1 0%; min-width: 0; width: auto; }
+      .card-title { font-size: 14px; line-height: 1.45; }
+      .card-desc { font-size: 11.5px; margin-top: 2px; }
+      .card-cta { margin-top: 6px; font-size: 11.5px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .card { opacity: 1 !important; }
+      .sum-burst-item { display: none !important; }
     }
   </style>
 </head>
@@ -196,69 +263,132 @@
   </header>
 
   <section class="hero">
-    <div class="hero-symbol" aria-hidden="true">∑</div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-ring r1" aria-hidden="true"></div>
+    <div class="hero-ring r2" aria-hidden="true"></div>
+
+    <div class="hero-crest-wrap">
+      <!-- أنيميشن المعادلات والتكاملات والأرقام المنبثقة خلف علامة ∑ -->
+      <div class="sum-emitter" aria-hidden="true">
+        <div class="sum-aura"></div>
+        <span class="sum-burst-item" style="--bx:-150px;--by:-70px;--br:-6deg;--d:7.4s;--dl:0s">∫ f(x) dx</span>
+        <span class="sum-burst-item light" style="--bx:155px;--by:-68px;--br:5deg;--d:7.8s;--dl:.8s">eⁱπ + 1 = 0</span>
+        <span class="sum-burst-item" style="--bx:-165px;--by:16px;--br:-4deg;--d:8.2s;--dl:1.6s">∫₀³ x² dx = 9</span>
+        <span class="sum-burst-item blue" style="--bx:165px;--by:18px;--br:4deg;--d:7.6s;--dl:2.3s">x²/a² + y²/b² = 1</span>
+        <span class="sum-burst-item light" style="--bx:-130px;--by:76px;--br:-5deg;--d:8.4s;--dl:3.1s">dy / dx</span>
+        <span class="sum-burst-item" style="--bx:135px;--by:74px;--br:6deg;--d:7.9s;--dl:3.8s">Δ = b² − 4ac</span>
+        <span class="sum-burst-item blue" style="--bx:-92px;--by:-90px;--br:-3deg;--d:7.2s;--dl:4.5s">3.14159…</span>
+        <span class="sum-burst-item" style="--bx:95px;--by:-88px;--br:4deg;--d:8.1s;--dl:5.2s">∑ k²</span>
+      </div>
+      <div class="hero-symbol" aria-hidden="true">∑</div>
+    </div>
+
     <h1>استوديو الرياضيات</h1>
     <p>كل أدوات الاستوديو في مكان واحد</p>
+    <div class="hero-line" aria-hidden="true"></div>
   </section>
 
   <main>
     <div class="section-head">
-      <h2>استوديو الرياضيات</h2>
-      <span class="section-count">4 خيارات</span>
+      <h2>بوابة الأدوات والتطبيقات</h2>
+      <span class="section-meta">4 خيارات · متاح للويب و Android و Windows</span>
     </div>
 
     <section class="cards" aria-label="خيارات استوديو الرياضيات">
-      <a class="card project" href="https://math-one-eta.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="فتح استوديو رياضيات">
-        <div class="card-top">
-          <div class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-          </div>
+      <!-- 1. Web Studio -->
+      <a class="card" href="https://math-one-eta.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="فتح استوديو رياضيات">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="3" y="5" width="22" height="22" rx="5.5" fill="rgba(201,162,39,.15)" stroke="#98750d" stroke-width="2.1"/>
+            <path d="M3 11.5H18" stroke="#98750d" stroke-width="1.9" stroke-linecap="round"/>
+            <circle cx="7.4" cy="8.25" r="1.15" fill="#98750d"/>
+            <circle cx="11.2" cy="8.25" r="1.15" fill="#c9a227"/>
+            <path d="M12.2 21.8H8.6L12.1 18.2L8.6 14.6H12.2" stroke="#0b1f3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <g class="icon-web-arrow">
+              <rect x="17" y="3" width="12" height="12" rx="3.5" fill="#0b1f3a"/>
+              <path d="M20.5 11.5L25.5 6.5M21.5 6.5H25.5V10.5" stroke="#f0cd59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
         </div>
         <div class="card-copy">
           <div class="card-title">استوديو رياضيات</div>
-          <span class="card-cta">فتح الرابط
-            <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </span>
+          <div class="card-desc">النسخة الإلكترونية المباشرة دون الحاجة للتثبيت</div>
+          <span class="card-cta">فتح الرابط <svg class="cta-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </div>
       </a>
 
-      <a class="card android-card" href="https://drive.google.com/file/d/1AR8nlEZwgRsV6HRrbDtIB42R3d4Bm3vj/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="تحميل التطبيق لنظام Android">
-        <div class="card-top">
-          <div class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M7 9h10a3 3 0 0 1 3 3v5a2 2 0 0 1-2 2h-1v-3H7v3H6a2 2 0 0 1-2-2v-5a3 3 0 0 1 3-3Z"/><path d="m7 6-2-3m12 3 2-3M8 9l-1-2m9 2 1-2"/><path d="M8 13h.01M16 13h.01"/><path d="M8 6a4 4 0 0 1 8 0"/></svg>
-          </div>
+      <!-- 2. Real Android Icon -->
+      <a class="card" href="https://drive.google.com/file/d/1AR8nlEZwgRsV6HRrbDtIB42R3d4Bm3vj/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="تحميل التطبيق لنظام Android">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <g class="icon-android-head" fill="#25a25a">
+              <path d="M15.65 5.05l1.13-1.96a.46.46 0 0 0-.17-.63.47.47 0 0 0-.63.17l-1.15 2a6.94 6.94 0 0 0-5.66 0l-1.15-2a.47.47 0 0 0-.63-.17.46.46 0 0 0-.17.63l1.13 1.96A5.64 5.64 0 0 0 6.2 9.45h11.6a5.64 5.64 0 0 0-2.15-4.4Z"/>
+              <circle cx="9.25" cy="7.25" r="0.72" fill="#fff"/>
+              <circle cx="14.75" cy="7.25" r="0.72" fill="#fff"/>
+            </g>
+            <g fill="#25a25a">
+              <path d="M6.2 10.35h11.6v6.55c0 .94-.76 1.7-1.7 1.7h-.95v2.48a1.37 1.37 0 1 1-2.74 0V18.6H11.6v2.48a1.37 1.37 0 1 1-2.74 0V18.6H7.9c-.94 0-1.7-.76-1.7-1.7v-6.55Z"/>
+              <rect class="icon-android-arm-left" x="2.9" y="10.4" width="2.45" height="6.1" rx="1.22"/>
+              <rect class="icon-android-arm-right" x="18.65" y="10.4" width="2.45" height="6.1" rx="1.22"/>
+            </g>
+          </svg>
         </div>
         <div class="card-copy">
           <div class="card-title">تحميل التطبيق</div>
-          <span class="card-cta">Android
-            <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>
-          </span>
+          <div class="card-desc">نسخة أندرويد الكاملة للهواتف والأجهزة اللوحية</div>
+          <span class="card-cta">تحميل لنظام Android <svg class="cta-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg></span>
         </div>
       </a>
 
-      <!-- أضف رابط Windows لاحقاً إلى href عند توفره -->
-      <article class="card windows-card">
-        <div class="card-top">
-          <div class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M12 17v4"/></svg>
-          </div>
+      <!-- 3. Real Windows Icon with EXE link -->
+      <a class="card" href="https://drive.google.com/file/d/1SrIhgGk4wOuBd9-yQxa7qsKMs9lTfffW/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="تحميل استوديو الرياضيات لنظام Windows">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect class="win-pane win-pane-1" x="2" y="2" width="9.35" height="9.35" rx="0.95" fill="#28A8EA"/>
+            <rect class="win-pane win-pane-2" x="12.65" y="2" width="9.35" height="9.35" rx="0.95" fill="#1B9CE2"/>
+            <rect class="win-pane win-pane-3" x="2" y="12.65" width="9.35" height="9.35" rx="0.95" fill="#0078D4"/>
+            <rect class="win-pane win-pane-4" x="12.65" y="12.65" width="9.35" height="9.35" rx="0.95" fill="#005BA1"/>
+          </svg>
         </div>
-        <div class="card-copy"><div class="card-title">تحميل استوديو الرياضيات لنظام Windows</div></div>
-      </article>
+        <div class="card-copy">
+          <div class="card-title">تحميل استوديو الرياضيات لنظام Windows</div>
+          <div class="card-desc">ملف التثبيت المباشر لأجهزة سطح المكتب</div>
+          <span class="card-cta">تحميل ملف EXE <svg class="cta-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg></span>
+        </div>
+      </a>
 
-      <!-- أضف رابط الدليل لاحقاً عند توفره -->
-      <article class="card guide-card">
-        <div class="card-top">
-          <div class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8m-8 4h7"/></svg>
-          </div>
+      <!-- 4. Real PDF Icon -->
+      <a class="card" href="./assets/aistudio/MathStudio_Manual_AR_9130e8db.pdf" target="_blank" rel="noopener noreferrer" aria-label="فتح دليل استوديو الرياضيات PDF">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M8.5 2.5H20L26.5 9V27.2C26.5 28.47 25.47 29.5 24.2 29.5H8.5C7.23 29.5 6.2 28.47 6.2 27.2V4.8C6.2 3.53 7.23 2.5 8.5 2.5Z" fill="#fff" stroke="#dc2626" stroke-width="1.4"/>
+            <path d="M20 2.5V7.5C20 8.33 20.67 9 21.5 9H26.5L20 2.5Z" fill="#fca5a5" stroke="#dc2626" stroke-width="1.1" stroke-linejoin="round"/>
+            <path d="M10.5 7.5H16.5M10.5 11H21.8M10.5 25.5H21.8" stroke="#e5b3b3" stroke-width="1.4" stroke-linecap="round"/>
+            <g class="icon-pdf-badge">
+              <rect x="3" y="14.5" width="21.5" height="8.8" rx="2.4" fill="#dc2626"/>
+              <text x="13.75" y="21.05" text-anchor="middle" fill="#fff" font-size="6.7" font-weight="800" font-family="Arial,sans-serif" letter-spacing="0.55">PDF</text>
+            </g>
+          </svg>
         </div>
-        <div class="card-copy"><div class="card-title">دليل استوديو الرياضيات</div></div>
-      </article>
+        <div class="card-copy">
+          <div class="card-title">دليل استوديو الرياضيات</div>
+          <div class="card-desc">الدليل الشامل — الأستاذ مصطفى رحيم فندي · 65 صفحة</div>
+          <span class="card-cta">فتح الدليل PDF <svg class="cta-left" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></svg></span>
+        </div>
+      </a>
     </section>
   </main>
 
   <footer class="footer">© <span id="year"></span> منصة طالب — استوديو الرياضيات</footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('.card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--spot-x', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--spot-y', (e.clientY - r.top) + 'px');
+      });
+    });
+  </script>
 </body>
 </html>
